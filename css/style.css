@@ -1,0 +1,82 @@
+/* =================================
+   Färgpalett och typografi
+   ================================= */
+
+:root {
+  --color-primary: #00324d; /* Mörkblå */
+  --color-secondary: #006281; /* Petrolblå */
+  --color-burgundy: #651e38; /* Vinröd */
+  --color-gold: #a47f2d; /* Dekorativa detaljer */
+  --color-background: #f8f5f3; /* Sidbakgrund */
+  --color-white: #ffffff; /* Kort och formulär */
+  --color-text: #29252c; /* Brödtext */
+  --color-error: #b42318; /* Felmeddelanden */
+  --color-border: #52636f; /* Formulärens kantlinjer */
+
+  --font-family: "Source Sans 3", Arial, sans-serif;
+  --font-size-base: 1.125rem; /* 18 px vid normal grundstorlek */
+  --line-height-text: 1.6;
+  --line-height-heading: 1.3;
+}
+
+/* =================================
+   Grundinställningar
+   ================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-text);
+}
+
+/* Rubriker */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-primary);
+  line-height: var(--line-height-heading);
+  font-weight: 700;
+}
+
+/* Länkar */
+
+a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+/* Bilder */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Formulärelement */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Tangentbordsnavigation */
+
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 4px;
+}
