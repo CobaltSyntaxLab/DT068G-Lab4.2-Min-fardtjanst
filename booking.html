@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Boka resa | Min färdtjänst</title>
+    <meta name="description" content="Boka en färdtjänstresa i Vaggeryds kommun.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidhuvud -->
+    <header class="site-header">
+        <div class="container">
+
+            <div class="header-top">
+
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Min färdtjänst – Vaggeryds kommun" width="272" height="72">
+                </a>
+
+                <a href="login.html" class="button button-primary desktop-login">
+                    Logga in
+                </a>
+
+                <!-- Mobilmeny -->
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+
+                    <span class="menu-toggle-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span class="menu-toggle-label">Meny</span>
+
+                </button>
+
+            </div>
+
+            <!-- Huvudnavigation -->
+            <nav class="main-nav" id="main-navigation" aria-label="Huvudnavigation">
+
+                <ul>
+                    <li><a href="index.html">Start</a></li>
+                    <li><a href="booking.html" aria-current="page">Boka resa</a></li>
+                    <li><a href="my-trips.html">Mina resor</a></li>
+                    <li><a href="about.html">Om färdtjänst</a></li>
+                    <li><a href="contact.html">Hjälp och kontakt</a></li>
+
+                    <li class="mobile-login">
+                        <a href="login.html">Logga in</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Huvudinnehåll -->
+    <main id="main-content" class="container booking-page">
+
+        <!-- Brödsmulor -->
+        <nav class="breadcrumbs" id="booking-breadcrumbs" aria-label="Brödsmulor">
+            <ol>
+                <li><a href="index.html">Start</a></li>
+                <li aria-current="page">Boka resa</li>
+            </ol>
+        </nav>
+
+
+        <!-- Sidintroduktion -->
+        <section class="booking-intro">
+
+            <h1>Boka färdtjänstresa</h1>
+
+            <p>
+                Fyll i uppgifterna om din resa.
+                Du får granska dina uppgifter innan du bekräftar bokningen.
+            </p>
+
+        </section>
+
+
+        <!-- Stegindikator -->
+        <section class="booking-progress" aria-label="Bokningssteg">
+
+            <p class="step-count">Steg 1 av 3</p>
+
+            <h2>Resuppgifter</h2>
+
+            <ol class="booking-steps">
+
+                <li class="booking-step is-current" aria-current="step">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Resuppgifter</span>
+                </li>
+
+                <li class="booking-step">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Hjälpmedel och behov</span>
+                </li>
+
+                <li class="booking-step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Granska och boka</span>
+                </li>
+
+            </ol>
+
+            <div class="progress-track" role="progressbar" aria-label="Bokningssteg" aria-valuemin="1" aria-valuemax="3"
+                aria-valuenow="1" aria-valuetext="Steg 1 av 3">
+
+                <span class="progress-fill"></span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bokningsformulär -->
+        <form class="booking-form" id="booking-form">
+
+            <h2>Vart vill du resa?</h2>
+
+            <!-- Från adress -->
+            <div class="form-group">
+                <label for="from-address">Från adress</label>
+
+                <input type="text" id="from-address" name="fromAddress" autocomplete="street-address" required>
+            </div>
+
+
+            <!-- Till adress -->
+            <div class="form-group">
+                <label for="to-address">Till adress</label>
+
+                <input type="text" id="to-address" name="toAddress" required>
+            </div>
+
+
+            <!-- Datum -->
+            <div class="form-group">
+                <label for="travel-date">Datum</label>
+
+                <input type="date" id="travel-date" name="travelDate" required>
+            </div>
+
+
+            <!-- Tid -->
+            <div class="form-group">
+                <label for="travel-time">Tid</label>
+
+                <input type="time" id="travel-time" name="travelTime" required>
+            </div>
+
+
+            <!-- Typ av resa -->
+            <fieldset class="trip-type">
+
+                <legend>Typ av resa</legend>
+
+                <label class="radio-option">
+                    <input type="radio" name="tripType" value="one-way" checked>
+
+                    <span>Enkelresa</span>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="tripType" value="round-trip">
+
+                    <span>Tur och retur</span>
+                </label>
+
+            </fieldset>
+
+
+            <!-- Steg 2: Hjälpmedel och behov -->
+            <section class="booking-step-two" id="booking-step-two" hidden>
+
+                <!-- Hjälpmedel -->
+                <fieldset class="booking-option-group">
+                    <legend>Vilka hjälpmedel behöver du ta med?</legend>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="equipment" value="rollator">
+                        <span>Rollator</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="equipment" value="manual-wheelchair">
+                        <span>Manuell rullstol</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="equipment" value="electric-wheelchair">
+                        <span>Elektrisk rullstol</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="equipment" value="other">
+                        <span>Annat hjälpmedel</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="equipment" value="none">
+                        <span>Inga hjälpmedel</span>
+                    </label>
+                </fieldset>
+
+
+                <!-- Hjälp vid resan -->
+                <fieldset class="booking-option-group">
+                    <legend>Behöver du hjälp vid resan?</legend>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="travelHelp" value="entrance">
+                        <span>Hjälp mellan entrén och fordonet</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="travelHelp" value="vehicle">
+                        <span>Hjälp att komma i och ur fordonet</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="travelHelp" value="ramp">
+                        <span>Ramp eller lift</span>
+                    </label>
+                </fieldset>
+
+
+                <!-- Medföljande -->
+                <fieldset class="booking-option-group">
+                    <legend>Tar du med någon på resan?</legend>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="companion" value="escort">
+                        <span>Ledsagare</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="companion" value="companion">
+                        <span>Medresenär</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="companion" value="service-dog">
+                        <span>Assistanshund</span>
+                    </label>
+                </fieldset>
+
+
+                <!-- Övriga behov -->
+                <div class="other-needs">
+                    <label for="other-needs">
+                        Övriga behov inför resan (valfritt)
+                    </label>
+
+                    <textarea id="other-needs" name="otherNeeds" placeholder="Beskriv eventuella övriga behov">
+        </textarea>
+                </div>
+
+
+            </section>
+
+
+            <!-- Steg 3: Granska och boka -->
+            <section class="booking-step-three" id="booking-step-three" hidden>
+
+                <!-- Resuppgifter -->
+                <div class="review-section">
+
+                    <div class="review-section-heading">
+                        <h2 tabindex="-1">Resuppgifter</h2>
+                        <button type="button" class="review-edit" id="edit-trip-details">
+                            Ändra resuppgifter
+                        </button>
+                    </div>
+
+                    <dl class="review-card">
+                        <div class="review-row">
+                            <dt>Från adress</dt>
+                            <dd id="summary-from-address">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Till adress</dt>
+                            <dd id="summary-to-address">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Datum</dt>
+                            <dd id="summary-travel-date">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Tid</dt>
+                            <dd id="summary-travel-time">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Typ av resa</dt>
+                            <dd id="summary-trip-type">–</dd>
+                        </div>
+                    </dl>
+
+                </div>
+
+
+                <!-- Hjälpmedel och behov -->
+                <div class="review-section">
+
+                    <div class="review-section-heading">
+                        <h2>Hjälpmedel och behov</h2>
+                        <button type="button" class="review-edit" id="edit-needs-details">
+                            Ändra hjälpmedel och behov
+                        </button>
+                    </div>
+
+                    <dl class="review-card">
+                        <div class="review-row">
+                            <dt>Hjälpmedel</dt>
+                            <dd id="summary-equipment">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Hjälp vid resan</dt>
+                            <dd id="summary-travel-help">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Medföljande</dt>
+                            <dd id="summary-companion">–</dd>
+                        </div>
+
+                        <div class="review-row">
+                            <dt>Övriga behov</dt>
+                            <dd id="summary-other-needs">–</dd>
+                        </div>
+                    </dl>
+
+                </div>
+
+
+                <!-- Knappar i steg 3 -->
+                <div class="form-actions">
+
+                    <button type="button" class="button button-secondary" id="back-to-step-two">
+                        ← Tillbaka till hjälpmedel och behov
+                    </button>
+
+                    <button type="button" class="button button-primary" id="confirm-booking">
+                        Bekräfta bokning
+                    </button>
+
+                    <a href="index.html" class="cancel-link">
+                        Avbryt bokning
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Formulärknappar för steg 1 och 2 -->
+            <div class="form-actions" id="step-actions">
+
+                <button type="button" class="button button-secondary" id="back-to-step-one" hidden>
+                    ← Tillbaka till reseuppgifter
+                </button>
+
+                <button type="button" class="button button-primary" id="continue-booking">
+                    Fortsätt
+                </button>
+
+                <a href="index.html" class="cancel-link">
+                    Avbryt bokning
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <!-- Bokningsbekräftelse -->
+        <section class="booking-confirmation" id="booking-confirmation" aria-labelledby="confirmation-title" hidden>
+
+            <!-- Brödsmulor för bekräftelsen -->
+            <nav class="breadcrumbs" aria-label="Brödsmulor">
+                <ol>
+                    <li><a href="index.html">Start</a></li>
+                    <li><a href="booking.html">Boka resa</a></li>
+                    <li aria-current="page">Bokningsbekräftelse</li>
+                </ol>
+            </nav>
+
+            <h1 id="confirmation-title" tabindex="-1">Din resa är bokad!</h1>
+
+            <p>
+                Din bokning är bekräftad och du hittar din bokade resa under Mina resor.
+            </p>
+
+            <div class="confirmation-status">
+                <span class="confirmation-icon" aria-hidden="true">✓</span>
+                <p id="confirmation-number">Bokningsnummer: 2026-10482</p>
+            </div>
+
+            <h2>Din bokade resa</h2>
+
+            <dl class="review-card">
+
+                <div class="review-row">
+                    <dt>Från adress</dt>
+                    <dd id="confirmation-from-address">–</dd>
+                </div>
+
+                <div class="review-row">
+                    <dt>Till adress</dt>
+                    <dd id="confirmation-to-address">–</dd>
+                </div>
+
+                <div class="review-row">
+                    <dt>Datum</dt>
+                    <dd id="confirmation-travel-date">–</dd>
+                </div>
+
+                <div class="review-row">
+                    <dt>Tid</dt>
+                    <dd id="confirmation-travel-time">–</dd>
+                </div>
+
+                <div class="review-row">
+                    <dt>Typ av resa</dt>
+                    <dd id="confirmation-trip-type">–</dd>
+                </div>
+
+            </dl>
+
+            <div class="confirmation-actions">
+
+                <a href="index.html" class="button button-secondary">
+                    Till startsidan
+                </a>
+
+                <a href="my-trips.html" class="button button-primary">
+                    Visa mina resor
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Sidfot -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+
+                <p class="footer-title">Min färdtjänst</p>
+
+                <a href="contact.html">Hjälp och kontakt</a>
+
+                <a href="accessibility.html">
+                    Tillgänglighetsredogörelse
+                </a>
+
+            </div>
+
+            <p class="footer-disclaimer">
+                Detta är ett utbildningsprojekt vid Mittuniversitetet
+                och inte en verklig bokningstjänst.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
