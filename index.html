@@ -14,16 +14,139 @@
 
 <body>
 
-    <header>
-        <!-- Logotyp och huvudnavigation -->
+    <!-- Sidhuvud -->
+    <header class="site-header">
+        <div class="container">
+
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Min färdtjänst – Vaggeryds kommun" width="272" height="72">
+                </a>
+
+                <a href="login.html" class="button button-primary">
+                    Logga in
+                </a>
+            </div>
+
+            <!-- Huvudnavigation -->
+            <nav class="main-nav" aria-label="Huvudnavigation">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Start</a></li>
+                    <li><a href="booking.html">Boka resa</a></li>
+                    <li><a href="my-trips.html">Mina resor</a></li>
+                    <li><a href="about.html">Om färdtjänst</a></li>
+                    <li><a href="contact.html">Hjälp och kontakt</a></li>
+                </ul>
+            </nav>
+
+        </div>
     </header>
 
-    <main id="main-content">
-        <h1>Min färdtjänst</h1>
+    <!-- Huvudinnehåll -->
+    <main id="main-content" class="container">
+
+        <!-- Välkomsttext -->
+        <section class="welcome">
+            <h1>Välkommen till Min färdtjänst</h1>
+            <p>Här kan du som har färdtjänsttillstånd och bor i Vaggeryds kommun boka, ändra och avboka dina
+                färdtjänstresor.</p>
+        </section>
+        <!-- Funktionskort -->
+        <section class="trip-cards" aria-label="Bokningstjänster">
+
+            <!-- Boka resa -->
+            <article class="trip-card">
+                <img src="images/icon-booking.svg" alt="" width="40" height="40">
+
+                <h2>Boka resa</h2>
+
+                <p>Boka en ny färdtjänstresa, enkel väg eller tur och retur.</p>
+
+                <a href="booking.html" class="button button-burgundy">
+                    Boka resa
+                </a>
+            </article>
+
+            <!-- Mina resor -->
+            <article class="trip-card">
+                <img src="images/icon-my-trips.svg" alt="" width="40" height="40">
+
+                <h2>Mina resor</h2>
+
+                <p>Se, ändra eller avboka dina bokade färdtjänstresor.</p>
+
+                <a href="my-trips.html" class="button button-burgundy">
+                    Visa mina resor
+                </a>
+            </article>
+
+            <!-- Återkommande resor -->
+            <article class="trip-card">
+                <img src="images/icon-recurring.svg" alt="" width="40" height="40">
+
+                <h2>Återkommande resor</h2>
+
+                <p>Boka resor som du gör regelbundet, till exempel till arbetet.</p>
+
+                <a href="recurring.html" class="button button-burgundy">
+                    Boka återkommande resa
+                </a>
+            </article>
+
+        </section>
+        <!-- Information inför resan -->
+        <section class="travel-information">
+
+            <h2>Bra att veta inför din resa</h2>
+
+            <p>Här hittar du information om hur färdtjänsten fungerar,
+                vilka regler som gäller och vart du kan vända dig om
+                du behöver hjälp.</p>
+
+            <div class="information-links">
+
+                <a href="about.html#how-it-works">
+                    Så fungerar färdtjänst
+                </a>
+
+                <a href="about.html#rules">
+                    Regler och avgifter
+                </a>
+
+                <a href="https://www.jlt.se/globalassets/dokument-2026/1805_ansokan-om-fardtjanst_2026_web.pdf"
+                    class="button button-secondary">
+                    Hämta ansökningsblankett (PDF)
+                </a>
+
+            </div>
+
+        </section>
+        <!-- Telefonbokning -->
+        <div class="phone-booking">
+            <p>Vill du hellre boka via telefon?
+                Ring <a href="tel:0701740635">070-174 06 35</a>
+            </p>
+        </div>
     </main>
 
-    <footer>
-        <!-- Kontaktuppgifter och tillgänglighetsredogörelse -->
+    <!-- Sidfot -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+                <p class="footer-title">Min färdtjänst</p>
+
+                <a href="contact.html">Hjälp och kontakt</a>
+
+                <a href="accessibility.html">Tillgänglighetsredogörelse</a>
+            </div>
+
+            <p class="footer-disclaimer">
+                Detta är ett utbildningsprojekt vid Mittuniversitetet
+                och inte en verklig bokningstjänst.
+            </p>
+
+        </div>
     </footer>
 
 </body>
