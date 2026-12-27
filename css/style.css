@@ -386,3 +386,267 @@ textarea {
   font-size: 1rem; /* 16 px */
   margin: 16px 0 0;
 }
+
+/* =================================
+   Mobilmeny - Hamburgermeny
+================================= */
+
+/* Döljer mobilknappen och mobilinloggningen på desktop */
+.menu-toggle,
+.mobile-login {
+  display: none;
+}
+
+/* Utseende på hamburgermenyn */
+.menu-toggle {
+  border: 0;
+  background: transparent;
+  color: #00324d;
+  padding: 8px;
+  cursor: pointer;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* De tre strecken */
+.menu-toggle-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-toggle-icon span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #00324d;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Texten under ikonen */
+.menu-toggle-label {
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* Fokusmarkering för tangentbordsanvändare */
+.menu-toggle:focus-visible {
+  outline: 3px solid #006281;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Förvandlar hamburgarikonen till ett kryss när menyn öppnas */
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =================================
+   Mobilanpassning
+================================= */
+
+@media (max-width: 768px) {
+  /* Anpassar sidhuvudet till mobil */
+  .header-top {
+    min-height: 88px;
+  }
+
+  .logo img {
+    width: 180px;
+  }
+
+  /* Döljer desktopinloggningen */
+  .desktop-login {
+    display: none;
+  }
+
+  /* Visar hamburgermenyn */
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Döljer navigationen tills menyn öppnas */
+  .main-nav {
+    display: none;
+    padding-block: 8px 16px;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  /* Staplar menyvalen under varandra */
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .main-nav li {
+    width: 100%;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 14px 8px;
+    border-top: 1px solid #e3e3e3;
+  }
+
+  /* Visar inloggningen i mobilmenyn */
+  .mobile-login {
+    display: block;
+  }
+}
+
+/* =================================
+   Mobil - Startsida
+================================= */
+
+/* Rubrikvarianter */
+.mobile-heading {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Gemensam innehållsbredd */
+  .container {
+    padding-inline: 16px;
+  }
+
+  /* Rubriker för mobil och desktop */
+  .desktop-heading {
+    display: none;
+  }
+
+  .mobile-heading {
+    display: inline;
+  }
+
+  /* Välkomstsektion */
+  .welcome {
+    padding-top: 20px;
+    margin-bottom: 56px;
+  }
+
+  .welcome h1 {
+    font-size: 2rem; /* 32 px */
+    margin-bottom: 16px;
+  }
+
+  .welcome p {
+    font-size: 1.125rem; /* 18 px */
+    line-height: 1.6;
+    max-width: none;
+  }
+
+  /* Funktionskort */
+  .trip-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .trip-card {
+    min-height: 280px;
+    padding: 16px 16px 24px;
+  }
+
+  .trip-card img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+  }
+
+  .trip-card h2 {
+    font-size: 1.75rem; /* 28 px */
+    margin-bottom: 8px;
+  }
+
+  .trip-card p {
+    font-size: 1.125rem; /* 18 px */
+    line-height: 1.6;
+  }
+
+  .trip-card .button {
+    min-height: 56px;
+    font-size: 1.5rem; /* 24 px */
+    padding-inline: 12px;
+  }
+
+  /* Information om färdtjänst */
+  .travel-information {
+    margin-bottom: 48px;
+  }
+
+  .travel-information h2 {
+    font-size: 1.625rem; /* 26 px */
+    margin-bottom: 24px;
+  }
+
+  .desktop-description {
+    display: none;
+  }
+
+  .information-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .information-links a:not(.button) {
+    align-self: flex-start;
+    font-size: 1.25rem; /* 20 px */
+  }
+
+  .information-links .button {
+    width: 100%;
+    min-height: 56px;
+    font-size: 1.375rem;
+    padding-inline: 16px; /* Mindre sidopadding */
+    white-space: nowrap; /* Håller texten på en rad */
+    margin-top: 8px;
+  }
+
+  /* Telefonbokning visas inte i mobilskissen */
+  .phone-booking {
+    display: none;
+  }
+
+  /* Sidfot */
+  .site-footer {
+    padding-block: 24px 40px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer-title {
+    font-size: 1.5rem;
+  }
+
+  .site-footer a {
+    font-size: 1.25rem; /* 20 px */
+  }
+
+  .footer-disclaimer {
+    font-size: 1rem; /* 16 px */
+    line-height: 1.5;
+    margin-top: 16px;
+  }
+}
