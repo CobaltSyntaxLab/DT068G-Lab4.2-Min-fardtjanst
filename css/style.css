@@ -22,6 +22,7 @@
    Färgpalett och typografi
    ================================= */
 
+/* Färgvariabler och gemensamma inställningar för webbplatsen */
 :root {
   --color-primary: #00324d; /* Mörkblå */
   --color-secondary: #006281; /* Petrolblå */
@@ -58,8 +59,7 @@ body {
   line-height: var(--line-height-text);
 }
 
-/* Rubriker */
-
+/* Gemensam stil för alla rubriknivåer */
 h1,
 h2,
 h3,
@@ -71,22 +71,19 @@ h6 {
   font-weight: 700;
 }
 
-/* Länkar */
-
+/* Grundutseende för länkar */
 a {
   color: var(--color-secondary);
   text-decoration: underline;
 }
 
-/* Bilder */
-
+/* Bilder anpassas efter behållarens bredd */
 img {
   max-width: 100%;
   height: auto;
 }
 
-/* Formulärelement */
-
+/* Formulärkontroller använder samma typsnitt som resten av sidan */
 button,
 input,
 select,
@@ -94,8 +91,7 @@ textarea {
   font: inherit;
 }
 
-/* Tangentbordsnavigation */
-
+/* Tydlig fokusmarkering vid tangentbordsnavigering */
 :focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 4px;
@@ -105,6 +101,7 @@ textarea {
    Gemensam innehållsbredd
    ================================= */
 
+/* Gemensam maxbredd och sidmarginal för sidans innehåll */
 .container {
   width: 100%;
   max-width: 1440px;
@@ -120,6 +117,7 @@ textarea {
   background-color: var(--color-white);
 }
 
+/* Logotyp och inloggningsknapp placeras i sidhuvudets översta rad */
 .header-top {
   display: flex;
   justify-content: space-between;
@@ -130,6 +128,7 @@ textarea {
   padding-block: 12px;
 }
 
+/* Logotypens storlek i desktopversionen */
 .logo img {
   display: block;
   width: 272px;
@@ -140,6 +139,7 @@ textarea {
    Gemensamma knappinställningar
    ================================= */
 
+/* Gemensam grundstil för alla knappar */
 .button {
   display: inline-flex;
   justify-content: center;
@@ -154,6 +154,7 @@ textarea {
   cursor: pointer;
 }
 
+/* Primär knapp med mörkblå bakgrund */
 .button-primary {
   background-color: var(--color-primary);
   color: var(--color-white);
@@ -172,6 +173,7 @@ textarea {
    Huvudnavigation
    ================================= */
 
+/* Navigationens länkar visas på en horisontell rad */
 .main-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -181,6 +183,7 @@ textarea {
   padding: 4px 0 12px;
 }
 
+/* Länkarna får en större klickyta */
 .main-nav a {
   display: flex;
   align-items: center;
@@ -195,8 +198,7 @@ textarea {
   text-underline-offset: 6px;
 }
 
-/* Markerar den aktuella sidan */
-
+/* Markerar vilken sida besökaren befinner sig på */
 .main-nav a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-color: var(--color-burgundy);
@@ -208,16 +210,19 @@ textarea {
    Startsida - välkomsttext
    ================================= */
 
+/* Välkomstsektionen på startsidan */
 .welcome {
   padding-top: 48px;
   margin-bottom: 40px;
 }
 
+/* Startsidan har en något mindre huvudrubrik på desktop */
 .welcome h1 {
   font-size: 1.875rem; /* 30 px */
   margin: 0 0 12px;
 }
 
+/* Begränsar textens radlängd för bättre läsbarhet */
 .welcome p {
   font-size: 1.25rem; /* 20 px */
   max-width: 75ch; /* Begränsar radlängden för bättre läsbarhet */
@@ -228,6 +233,7 @@ textarea {
    Startsida - funktionskort
    ================================= */
 
+/* Funktionskorten placeras i ett responsivt rutnät */
 .trip-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
@@ -235,6 +241,7 @@ textarea {
   margin-bottom: 48px;
 }
 
+/* Varje funktionskort får en egen vit yta */
 .trip-card {
   display: flex;
   flex-direction: column;
@@ -245,24 +252,26 @@ textarea {
   padding: 24px;
 }
 
+/* Avstånd mellan kortets ikon och rubrik */
 .trip-card img {
   display: block;
   margin-bottom: 12px;
 }
 
+/* Rubrik i funktionskortet */
 .trip-card h2 {
   font-size: 1.75rem; /* 28 px */
   font-weight: 600;
   margin: 0 0 8px;
 }
 
+/* Beskrivande text i funktionskortet */
 .trip-card p {
   font-size: 1.25rem; /* 20 px */
   margin: 0 0 24px;
 }
 
-/* Vinröda knappar */
-
+/* Vinröd variant av den primära knappen */
 .button-burgundy {
   background-color: var(--color-burgundy);
   color: var(--color-white);
@@ -272,6 +281,7 @@ textarea {
   background-color: var(--color-primary);
 }
 
+/* Knapparna får samma bredd och hamnar längst ned i korten */
 .trip-card .button {
   width: 100%;
   margin-top: auto; /* Placerar knapparna i linje med varandra */
@@ -283,22 +293,26 @@ textarea {
    Startsida - information inför resan
    ================================= */
 
+/* Informationsdelen under funktionskorten */
 .travel-information {
   margin-bottom: 48px;
 }
 
+/* Rubrik för information inför resan */
 .travel-information h2 {
   font-size: 2rem; /* 32 px */
   font-weight: 600;
   margin: 0 0 12px;
 }
 
+/* Brödtexten får en begränsad radlängd */
 .travel-information p {
   font-size: 1.25rem;
   max-width: 75ch;
   margin: 0 0 16px;
 }
 
+/* Länkar och knapp placeras flexibelt bredvid varandra */
 .information-links {
   display: flex;
   flex-wrap: wrap;
@@ -311,8 +325,7 @@ textarea {
   font-weight: 600;
 }
 
-/* Sekundära knappar */
-
+/* Sekundär knapp med ljus bakgrund och färgad kantlinje */
 .button-secondary {
   background-color: var(--color-white);
   color: var(--color-secondary);
@@ -348,6 +361,7 @@ textarea {
    Startsida - telefonbokning
    ================================= */
 
+/* Separat informationsdel för bokning via telefon */
 .phone-booking {
   margin-bottom: 64px;
 }
@@ -368,12 +382,14 @@ textarea {
    Sidfot
    ================================= */
 
+/* Sidfotens bakgrund och grundläggande färger */
 .site-footer {
   background-color: var(--color-primary);
   color: var(--color-white);
   padding-block: 24px;
 }
 
+/* Sidfotens innehåll placeras på en gemensam rad */
 .footer-content {
   display: flex;
   justify-content: space-between;
@@ -411,15 +427,13 @@ textarea {
    Mobilmeny - Hamburgermeny
 ================================= */
 
-/* Döljer mobilknappen och mobilinloggningen på desktop */
-
+/* Mobilknappen och mobilinloggningen är dolda på desktop */
 .menu-toggle,
 .mobile-login {
   display: none;
 }
 
-/* Utseende på hamburgermenyn */
-
+/* Utseende och placering för hamburgermenyn */
 .menu-toggle {
   border: 0;
   background: transparent;
@@ -431,8 +445,7 @@ textarea {
   gap: 4px;
 }
 
-/* De tre strecken */
-
+/* De tre strecken som bygger upp hamburgarikonen */
 .menu-toggle-icon {
   display: flex;
   flex-direction: column;
@@ -450,32 +463,31 @@ textarea {
     opacity 0.2s ease;
 }
 
-/* Texten under ikonen */
-
+/* Texten som visas under hamburgarikonen */
 .menu-toggle-label {
   font-size: 0.875rem;
   line-height: 1;
   font-weight: 600;
 }
 
-/* Fokusmarkering för tangentbordsanvändare */
-
+/* Fokusmarkering för hamburgermenyn */
 .menu-toggle:focus-visible {
   outline: 3px solid #006281;
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-/* Förvandlar hamburgarikonen till ett kryss när menyn öppnas */
-
+/* Första strecket roteras när mobilmenyn öppnas */
 .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) {
   transform: translateY(8px) rotate(45deg);
 }
 
+/* Mittenstrecket döljs när ikonen blir ett kryss */
 .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
   opacity: 0;
 }
 
+/* Sista strecket roteras när mobilmenyn öppnas */
 .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) {
   transform: translateY(-8px) rotate(-45deg);
 }
@@ -485,8 +497,7 @@ textarea {
 ================================= */
 
 @media (max-width: 768px) {
-  /* Anpassar sidhuvudet till mobil */
-
+  /* Anpassar sidhuvudets höjd för mindre skärmar */
   .header-top {
     min-height: 88px;
   }
@@ -495,49 +506,47 @@ textarea {
     width: 180px;
   }
 
-  /* Döljer desktopinloggningen */
-
+  /* Inloggningsknappen flyttas från sidhuvudet till mobilmenyn */
   .desktop-login {
     display: none;
   }
 
-  /* Visar hamburgermenyn */
-
+  /* Visar hamburgermenyn på mindre skärmar */
   .menu-toggle {
     display: inline-flex;
   }
 
-  /* Döljer navigationen tills menyn öppnas */
-
+  /* Menyn är dold tills användaren öppnar den */
   .main-nav {
     display: none;
     padding-block: 8px 16px;
   }
 
+  /* Visar navigationen när mobilmenyn öppnas */
   .main-nav.is-open {
     display: block;
   }
 
-  /* Staplar menyvalen under varandra */
-
+  /* Menyvalen staplas vertikalt på mobil */
   .main-nav ul {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
   }
 
+  /* Varje menyval använder hela radens bredd */
   .main-nav li {
     width: 100%;
   }
 
+  /* Ger varje mobilmenylänk en tydlig avgränsning och klickyta */
   .main-nav a {
     display: block;
     padding: 14px 8px;
     border-top: 1px solid #e3e3e3;
   }
 
-  /* Visar inloggningen i mobilmenyn */
-
+  /* Visar inloggningsknappen inne i mobilmenyn */
   .mobile-login {
     display: block;
   }
@@ -547,60 +556,60 @@ textarea {
    Mobil - Startsida
 ================================= */
 
-/* Rubrikvarianter */
-
+/* Alternativ rubrik som bara visas i mobilversionen */
 .mobile-heading {
   display: none;
 }
 
 @media (max-width: 768px) {
-  /* Gemensam innehållsbredd */
-
+  /* Minskar sidornas inre marginaler på mobil */
   .container {
     padding-inline: 16px;
   }
 
-  /* Rubriker för mobil och desktop */
-
+  /* Döljer desktoprubriken på mobil */
   .desktop-heading {
     display: none;
   }
 
+  /* Visar mobilens kortare rubrik */
   .mobile-heading {
     display: inline;
   }
 
-  /* Välkomstsektion */
-
+  /* Anpassar avståndet runt välkomstsektionen */
   .welcome {
     padding-top: 20px;
     margin-bottom: 56px;
   }
 
+  /* Större huvudrubrik på mobil */
   .welcome h1 {
-    font-size: 2rem; /* 32 px */
+    font-size: 2rem;
     margin-bottom: 16px;
   }
 
+  /* Mobiltexten använder hela den tillgängliga bredden */
   .welcome p {
-    font-size: 1.125rem; /* 18 px */
+    font-size: 1.125rem;
     line-height: 1.6;
     max-width: none;
   }
 
-  /* Funktionskort */
-
+  /* Funktionskorten visas i en enda kolumn */
   .trip-cards {
     grid-template-columns: 1fr;
     gap: 16px;
     margin-bottom: 40px;
   }
 
+  /* Anpassar kortens höjd och inre marginaler */
   .trip-card {
     min-height: 280px;
     padding: 16px 16px 24px;
   }
 
+  /* Ikonerna får en bestämd storlek på mobil */
   .trip-card img {
     width: 32px;
     height: 32px;
@@ -608,68 +617,71 @@ textarea {
   }
 
   .trip-card h2 {
-    font-size: 1.75rem; /* 28 px */
+    font-size: 1.75rem;
     margin-bottom: 8px;
   }
 
   .trip-card p {
-    font-size: 1.125rem; /* 18 px */
+    font-size: 1.125rem;
     line-height: 1.6;
   }
 
+  /* Mobilknapparna får en tydlig höjd och textstorlek */
   .trip-card .button {
     min-height: 56px;
-    font-size: 1.5rem; /* 24 px */
+    font-size: 1.5rem;
     padding-inline: 12px;
   }
 
-  /* Information om färdtjänst */
-
+  /* Avstånd under informationsdelen på mobil */
   .travel-information {
     margin-bottom: 48px;
   }
 
   .travel-information h2 {
-    font-size: 1.625rem; /* 26 px */
+    font-size: 1.625rem;
     margin-bottom: 24px;
   }
 
+  /* Den längre beskrivningen visas inte i mobilversionen */
   .desktop-description {
     display: none;
   }
 
+  /* Länkar och knapp staplas vertikalt */
   .information-links {
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
   }
 
+  /* Textlänkarna placeras vänsterställda */
   .information-links a:not(.button) {
     align-self: flex-start;
-    font-size: 1.25rem; /* 20 px */
+    font-size: 1.25rem;
   }
 
+  /* Informationsknappen fyller mobilens tillgängliga bredd */
   .information-links .button {
     width: 100%;
     min-height: 56px;
     font-size: 1.375rem;
-    padding-inline: 16px; /* Mindre sidopadding */
-    white-space: nowrap; /* Håller texten på en rad */
+    padding-inline: 16px;
+    white-space: nowrap;
     margin-top: 8px;
   }
 
-  /* Telefonbokning visas inte i mobilskissen */
-
+  /* Telefonbokningen ingår inte i mobilens startsideslayout */
   .phone-booking {
     display: none;
   }
 
-  /* Sidfot */
-
+  /* Mer utrymme i sidfoten på mobil */
   .site-footer {
     padding-block: 24px 40px;
   }
 
+  /* Sidfotens innehåll staplas på mobil */
   .footer-content {
     flex-direction: column;
     align-items: flex-start;
@@ -681,11 +693,11 @@ textarea {
   }
 
   .site-footer a {
-    font-size: 1.25rem; /* 20 px */
+    font-size: 1.25rem;
   }
 
   .footer-disclaimer {
-    font-size: 1rem; /* 16 px */
+    font-size: 1rem;
     line-height: 1.5;
     margin-top: 16px;
   }
@@ -695,13 +707,13 @@ textarea {
    Brödsmulor
 ================================= */
 
-/* Visar sidans plats som en horisontell rad på både desktop och mobil */
-
+/* Visar var på webbplatsen användaren befinner sig */
 .breadcrumbs {
   margin: 16px 0 16px;
   font-size: 1.125rem;
 }
 
+/* Brödsmulorna visas som en flexibel horisontell lista */
 .breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;
@@ -716,6 +728,7 @@ textarea {
   align-items: center;
 }
 
+/* Avskiljare mellan länkarna i brödsmulorna */
 .breadcrumbs li + li::before {
   content: "›";
   margin: 0 12px;
@@ -735,19 +748,20 @@ textarea {
    Bokningssida - Desktop
 ================================= */
 
-/* Stegindikatorn följer desktopprototypen i Figma */
-
+/* Stegindikatorns storlek och placering på desktop */
 .booking-progress {
   width: 757px; /* Samma bredd som stegindikatorn i Figma */
   max-width: 100%;
   margin-top: 24px;
 }
 
+/* Rubrik och förloppslinje används endast i mobilversionen */
 .booking-progress > h2,
 .booking-progress > .progress-track {
   display: none; /* Dessa delar används bara i mobilversionen */
 }
 
+/* Text som visar vilket bokningssteg som är aktivt */
 .step-count {
   margin: 0;
   color: var(--color-primary);
@@ -756,8 +770,7 @@ textarea {
   line-height: 1.6;
 }
 
-/* Tre steg placerade horisontellt */
-
+/* De tre bokningsstegen placeras horisontellt */
 .booking-steps {
   display: grid;
   grid-template-columns: 39.63% 39.63% 20.74%;
@@ -767,8 +780,7 @@ textarea {
   margin: 19px 0 0;
 }
 
-/* Varje steg har en cirkel och en text under */
-
+/* Varje steg består av en cirkel och en tillhörande text */
 .booking-step {
   position: relative;
   display: flex;
@@ -782,8 +794,7 @@ textarea {
   line-height: 1.6;
 }
 
-/* Cirklarna är 48 × 48 px enligt Figma */
-
+/* Nummercirkeln i stegindikatorn */
 .step-number {
   position: relative;
   z-index: 1;
@@ -802,8 +813,7 @@ textarea {
   line-height: 1;
 }
 
-/* Linjerna går mellan cirklarna */
-
+/* Linje mellan stegens cirklar */
 .booking-step:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -815,8 +825,7 @@ textarea {
   background-color: var(--color-border);
 }
 
-/* Aktivt steg markeras med vinrött */
-
+/* Färgen visar vilket steg som är aktivt */
 .booking-step.is-current {
   color: var(--color-burgundy);
 }
@@ -827,6 +836,7 @@ textarea {
   color: var(--color-white);
 }
 
+/* Texten under respektive stegcirkeln */
 .step-label {
   display: block;
   font-size: 1.25rem; /* 20 px */
@@ -839,6 +849,7 @@ textarea {
    Bokningsformulär - Desktop
 ================================= */
 
+/* Formuläret använder två kolumner på desktop */
 .booking-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 304px));
@@ -849,21 +860,20 @@ textarea {
   margin-bottom: 40px; /* Luft mellan knapparna och footern */
 }
 
-/* Rubriken sträcker sig över båda kolumnerna */
-
+/* Formulärets rubrik sträcker sig över båda kolumnerna */
 .booking-form > h2 {
   grid-column: 1 / -1;
   font-size: 2rem; /* 32 px */
   margin: 0;
 }
 
-/* Formulärfält */
-
+/* Varje formulärfält får en egen grupp */
 .booking-form .form-group {
   margin: 0;
   min-width: 0;
 }
 
+/* Etiketten placeras ovanför respektive fält */
 .booking-form .form-group label {
   display: block;
   font-size: 1.25rem; /* 20 px */
@@ -871,6 +881,7 @@ textarea {
   margin-bottom: 4px;
 }
 
+/* Gemensam storlek och utseende för textfälten */
 .booking-form .form-group input {
   display: block;
   width: 100%;
@@ -883,21 +894,18 @@ textarea {
 }
 
 /* Adressfälten får varsin hel rad */
-
 .booking-form .form-group:nth-of-type(1),
 .booking-form .form-group:nth-of-type(2) {
   grid-column: 1 / -1;
 }
 
-/* Datum och tid får varsin kolumn */
-
+/* Datum och tid placeras i varsin kolumn */
 .booking-form .form-group:nth-of-type(3),
 .booking-form .form-group:nth-of-type(4) {
   max-width: 304px;
 }
 
-/* Typ av resa */
-
+/* Fältgruppen för val av typ av resa */
 .booking-form .trip-type {
   grid-column: 1 / -1;
   border: 0;
@@ -912,6 +920,7 @@ textarea {
   margin-bottom: 12px;
 }
 
+/* Alternativen för enkelresa och tur och retur */
 .booking-form .radio-option {
   display: flex;
   align-items: center;
@@ -920,6 +929,7 @@ textarea {
   font-size: 1.25rem;
 }
 
+/* Anpassar radioknapparnas storlek och markeringsfärg */
 .booking-form .radio-option input {
   width: 24px;
   height: 24px;
@@ -927,7 +937,7 @@ textarea {
   accent-color: var(--color-burgundy);
 }
 
-/* Knapparna ligger bredvid varandra som i Figma */
+/* Knapparna ligger bredvid varandra på desktop */
 
 .booking-form .form-actions {
   grid-column: 1 / -1;
@@ -945,8 +955,6 @@ textarea {
   min-height: 56px;
 }
 
-/* Tillbaka till vänster och Fortsätt/Bekräfta till höger */
-
 .booking-form .form-actions .button-primary {
   order: 2;
 }
@@ -954,8 +962,6 @@ textarea {
 .booking-form .form-actions .button-secondary {
   order: 1;
 }
-
-/* Avbryt bokning placeras under knapparna */
 
 .booking-form .form-actions .cancel-link {
   order: 3;
@@ -967,28 +973,26 @@ textarea {
 ================================= */
 
 @media (max-width: 768px) {
-  /* Huvudinnehåll */
-
+  /* Huvudinnehållet på bokningssidan */
   .booking-page {
     padding-top: 16px;
     padding-bottom: 48px;
   }
 
-  /* Sidintroduktion */
-
+  /* Rubriken i bokningssidans introduktion */
   .booking-intro h1 {
-    font-size: 2rem;
+    font-size: 2rem; /* 32 px */
     margin: 0 0 12px;
   }
 
+  /* Beskrivande text under sidrubriken */
   .booking-intro p {
-    font-size: 1.125rem;
+    font-size: 1.125rem; /* 18 px */
     line-height: 1.4;
     margin: 0;
   }
 
-  /* Stegindikator */
-
+  /* Stegindikatorn får mer avstånd på mobil */
   .booking-progress {
     margin-top: 36px;
   }
@@ -1005,6 +1009,7 @@ textarea {
     margin: 0 0 12px;
   }
 
+  /* Bakgrundsspår för mobilens förloppsindikator */
   .progress-track {
     height: 8px;
     width: 100%;
@@ -1013,6 +1018,7 @@ textarea {
     overflow: hidden;
   }
 
+  /* Fyllnaden visar hur långt användaren kommit */
   .progress-fill {
     display: block;
     width: 33.33%;
@@ -1021,8 +1027,7 @@ textarea {
     border-radius: 4px;
   }
 
-  /* Bokningsformulär */
-
+  /* Formuläret visas i en kolumn på mobil */
   .booking-form {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -1031,19 +1036,18 @@ textarea {
   }
 
   .booking-form h2 {
-    font-size: 1.625rem;
+    font-size: 1.625rem; /* 26 px */
     margin: 0 0 24px;
   }
-
-  /* Formulärfält */
 
   .booking-form .form-group {
     margin-bottom: 16px;
   }
 
+  /* Anpassar etiketter för mobilens formulärfält */
   .booking-form .form-group label {
     display: block;
-    font-size: 1.25rem;
+    font-size: 1.25rem; /* 20 px */
     font-weight: 600;
     margin-bottom: 12px;
   }
@@ -1059,15 +1063,13 @@ textarea {
     color: var(--color-text);
   }
 
-  /* Datum och tid */
-
+  /* Visar att datum- och tidsfälten går att öppna */
   .form-group input[type="date"],
   .form-group input[type="time"] {
     cursor: pointer;
   }
 
-  /* Typ av resa */
-
+  /* Avstånd och indrag för val av typ av resa */
   .booking-form .trip-type {
     border: 0;
     margin: 24px 0 0;
@@ -1081,6 +1083,7 @@ textarea {
     padding: 0;
   }
 
+  /* Gör alternativen lättare att trycka på */
   .booking-form .radio-option {
     display: flex;
     align-items: center;
@@ -1099,8 +1102,6 @@ textarea {
     cursor: pointer;
   }
 
-  /* Formulärknappar */
-
   .booking-form .form-actions {
     display: flex;
     flex-direction: column;
@@ -1117,14 +1118,10 @@ textarea {
     line-height: 1.6;
   }
 
-  /* Datum och tid får full bredd på mobil */
-
   .booking-form .form-group:nth-of-type(3),
   .booking-form .form-group:nth-of-type(4) {
     max-width: none;
   }
-
-  /* På mobil kommer den primära knappen före Tillbaka-knappen */
 
   .booking-form .form-actions .button-primary {
     order: 1;
@@ -1134,8 +1131,7 @@ textarea {
     order: 2;
   }
 
-  /* Mobilversionen använder stegtexten och den enkla förloppslinjen */
-
+  /* Visar mobilens rubrik och förloppslinje */
   .booking-progress > h2,
   .booking-progress > .progress-track {
     display: block;
@@ -1149,14 +1145,14 @@ textarea {
 /* ==========================================
    Bokningsformulär - Steg 2
    Hjälpmedel och behov
-   ========================================== */
+========================================== */
 
-/* Visar steg 2 när hidden tas bort av JavaScript */
-
+/* Döljer steg 2 helt innan användaren går vidare till det */
 .booking-step-two[hidden] {
   display: none !important;
 }
 
+/* Visar hjälpmedels- och behovsvalen när steg 2 är aktivt */
 .booking-step-two:not([hidden]) {
   grid-column: 1 / -1;
   display: flex;
@@ -1168,8 +1164,7 @@ textarea {
   gap: 32px;
 }
 
-/* Grupperna med hjälpmedel och behov */
-
+/* Varje grupp samlar relaterade val i steg 2 */
 .booking-option-group {
   width: 100%;
   max-width: 640px;
@@ -1179,21 +1174,19 @@ textarea {
   border: 0;
 }
 
-/* Rubriker för respektive grupp */
-
+/* Rubrik för respektive grupp av val */
 .booking-option-group legend {
   display: block;
   width: 100%;
   padding: 0;
   margin-bottom: 12px;
   color: #00324d;
-  font-size: 2rem;
+  font-size: 2rem; /* 32 px */
   font-weight: 600;
   line-height: 1.6;
 }
 
-/* Alternativen med kryssrutor */
-
+/* Varje kryssalternativ får en stor klickbar yta */
 .checkbox-option {
   display: flex;
   align-items: center;
@@ -1208,19 +1201,20 @@ textarea {
   border-radius: 4px;
 }
 
-/* Begränsar bredden på grupperna */
-
+/* Begränsar bredden på alternativen i första och tredje gruppen */
 .booking-option-group:nth-of-type(1) .checkbox-option,
 .booking-option-group:nth-of-type(3) .checkbox-option {
   max-width: 300px;
 }
 
+/* Den andra gruppens längre texter får mer utrymme */
 .booking-option-group:nth-of-type(2) .checkbox-option {
   max-width: 600px;
 }
 
 /* Anpassade kryssrutor */
 
+/* Egna kryssrutor med samma visuella stil som prototypen */
 .checkbox-option input[type="checkbox"] {
   appearance: none;
   flex: 0 0 24px;
@@ -1235,15 +1229,13 @@ textarea {
   place-items: center;
 }
 
-/* Markerad kryssruta */
-
+/* Färg när ett alternativ är markerat */
 .checkbox-option input[type="checkbox"]:checked {
   background-color: #651e38;
   border-color: #651e38;
 }
 
-/* Bocken i kryssrutan */
-
+/* Ritar själva bocken inuti kryssrutan */
 .checkbox-option input[type="checkbox"]::after {
   content: "";
   width: 6px;
@@ -1253,12 +1245,12 @@ textarea {
   transform: rotate(45deg) scale(0);
 }
 
+/* Visar bocken när kryssrutan är markerad */
 .checkbox-option input[type="checkbox"]:checked::after {
   transform: rotate(45deg) scale(1);
 }
 
-/* Tydlig tangentbordsmarkering */
-
+/* Synlig fokusmarkering för kryssrutor */
 .checkbox-option input[type="checkbox"]:focus-visible {
   outline: 3px solid #006281;
   outline-offset: 3px;
@@ -1266,6 +1258,7 @@ textarea {
 
 /* Övriga behov */
 
+/* Fält för att beskriva andra behov som inte finns bland alternativen */
 .other-needs {
   display: flex;
   flex-direction: column;
@@ -1274,6 +1267,7 @@ textarea {
   max-width: 640px;
 }
 
+/* Etikett till fritextfältet */
 .other-needs label {
   color: #29252c;
   font-size: 1.25rem;
@@ -1281,6 +1275,7 @@ textarea {
   line-height: 1.6;
 }
 
+/* Fritextfält där resenären kan beskriva ytterligare behov */
 .other-needs textarea {
   width: 100%;
   min-height: 112px;
@@ -1297,19 +1292,22 @@ textarea {
 
 /* ==========================================
    Mobilanpassning - Steg 2
-   ========================================== */
+========================================== */
 
 @media (max-width: 768px) {
+  /* Anpassar avstånd och bredd för steg 2 på mobil */
   .booking-step-two:not([hidden]) {
     margin-top: 24px;
     gap: 24px;
     max-width: 100%;
   }
 
+  /* Grupperna använder hela mobilens innehållsbredd */
   .booking-option-group {
     max-width: 100%;
   }
 
+  /* Mindre gruppöverskrifter på mobil */
   .booking-option-group legend {
     font-size: 1.5rem;
   }
@@ -1320,14 +1318,17 @@ textarea {
     max-width: 100%;
   }
 
+  /* Anpassar textstorleken för kryssalternativen */
   .checkbox-option {
     font-size: 1rem;
   }
 
+  /* Mindre etiketttext på mobil */
   .other-needs label {
     font-size: 1rem;
   }
 
+  /* Anpassar fritextfältet för mobil */
   .other-needs textarea {
     font-size: 1rem;
   }
@@ -1339,8 +1340,9 @@ textarea {
 
 /* =================================
    Tidsfält - visuell förbättring
-   ================================= */
+================================= */
 
+/* Tidsfältets utseende anpassas för att likna övriga formulärfält */
 .booking-form #travel-time {
   width: 100%;
   height: 56px;
@@ -1355,8 +1357,7 @@ textarea {
   cursor: pointer;
 }
 
-/* Klockikonen i tidsfältet */
-
+/* Gör kalenderikonen större och tydligt klickbar */
 .booking-form #travel-time::-webkit-calendar-picker-indicator {
   width: 24px;
   height: 24px;
@@ -1368,18 +1369,17 @@ textarea {
    Bokningsflöde - gemensamma inställningar
 ========================================== */
 
-/* Ser till att dolda steg inte visas av andra display-regler */
-
+/* Döljer inaktiva delar av bokningsflödet */
 .booking-page [hidden] {
   display: none !important;
 }
 
-/* Genomförda steg får samma blå markering som i Figma */
-
+/* Tidigare genomförda steg får en tydlig färg */
 .booking-step.is-complete {
   color: var(--color-primary);
 }
 
+/* Markerar slutförda steg i stegindikatorn */
 .booking-step.is-complete .step-number {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
@@ -1391,8 +1391,7 @@ textarea {
    Granska och boka
 ========================================== */
 
-/* Visar granskningsdelen när steg 3 är aktivt */
-
+/* Visar granskningssteget när användaren ska kontrollera bokningen */
 .booking-step-three:not([hidden]) {
   grid-column: 1 / -1;
   display: flex;
@@ -1404,14 +1403,12 @@ textarea {
   margin-top: 32px;
 }
 
-/* Varje del av sammanställningen */
-
+/* En sektion i sammanställningen av bokningen */
 .review-section {
   width: 100%;
 }
 
-/* Rubrik och ändra-länk */
-
+/* Rubrik och ändra-länk placeras på samma rad */
 .review-section-heading {
   display: flex;
   justify-content: space-between;
@@ -1425,8 +1422,7 @@ textarea {
   font-size: 2rem;
 }
 
-/* Ändra-länkarna */
-
+/* Länk för att gå tillbaka och ändra uppgifter i en sektion */
 .review-edit {
   padding: 8px;
   border: 0;
@@ -1443,8 +1439,7 @@ textarea {
   text-decoration-thickness: 2px;
 }
 
-/* Kortet som innehåller bokningsuppgifterna */
-
+/* Samlar bokningsuppgifterna i ett tydligt kort */
 .review-card {
   display: grid;
   gap: 16px;
@@ -1457,25 +1452,24 @@ textarea {
   border-radius: 8px;
 }
 
-/* Varje rad har en rubrik och ett värde */
-
+/* Etikett och uppgift visas bredvid varandra */
 .review-row {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 16px;
 }
 
+/* Etiketten i sammanställningen */
 .review-row dt {
   font-weight: 600;
 }
 
+/* Själva uppgiften i sammanställningen */
 .review-row dd {
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
 }
-
-/* Knapparna i steg 3 */
 
 .booking-step-three .form-actions {
   width: 100%;
@@ -1487,15 +1481,17 @@ textarea {
    Bokningsbekräftelse
 ========================================== */
 
+/* Innehållsområde för den färdiga bokningsbekräftelsen */
 .booking-confirmation {
   width: 100%;
   max-width: 900px;
   padding-bottom: 48px;
 }
 
+/* Huvudrubrik på bekräftelsesidan */
 .booking-confirmation h1 {
   margin: 24px 0 8px;
-  font-size: 2.5rem;
+  font-size: 2.5rem; /* 40 px */
 }
 
 .booking-confirmation > p {
@@ -1504,8 +1500,7 @@ textarea {
   font-size: 1.25rem;
 }
 
-/* Grön symbol och bokningsnummer */
-
+/* Ikon och bekräftelsetext visas tillsammans */
 .confirmation-status {
   display: flex;
   align-items: center;
@@ -1513,6 +1508,7 @@ textarea {
   margin: 48px 0;
 }
 
+/* Grön cirkel med bekräftelsesymbol */
 .confirmation-icon {
   display: grid;
   place-items: center;
@@ -1539,8 +1535,7 @@ textarea {
   font-size: 2rem;
 }
 
-/* Knappar längst ned på bekräftelsesidan */
-
+/* Knapparna på bekräftelsesidan */
 .confirmation-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1558,12 +1553,14 @@ textarea {
 ========================================== */
 
 @media (max-width: 768px) {
+  /* Anpassar granskningssteget för mobil */
   .booking-step-three:not([hidden]) {
     gap: 24px;
     margin-top: 24px;
     max-width: 100%;
   }
 
+  /* Rubrik och ändra-länk staplas på mobil */
   .review-section-heading {
     flex-direction: column;
     align-items: flex-start;
@@ -1574,16 +1571,19 @@ textarea {
     font-size: 1.625rem;
   }
 
+  /* Mindre inre marginaler i sammanställningen */
   .review-card {
     gap: 16px;
     padding: 16px;
   }
 
+  /* Etikett och uppgift visas på varsin rad */
   .review-row {
     grid-template-columns: 1fr;
     gap: 4px;
   }
 
+  /* Knapparna i granskningssteget staplas vertikalt */
   .booking-step-three .form-actions {
     flex-direction: column;
     align-items: flex-start;
@@ -1595,23 +1595,26 @@ textarea {
     min-width: 0;
   }
 
+  /* Anpassar bekräftelsesidans avstånd på mobil */
   .booking-confirmation {
     padding-bottom: 32px;
   }
 
   .booking-confirmation h1 {
-    font-size: 2rem;
+    font-size: 2rem; /* 32 px */
   }
 
   .booking-confirmation > p {
     font-size: 1.125rem;
   }
 
+  /* Minskar mellanrummet runt bekräftelsestatusen */
   .confirmation-status {
     gap: 16px;
     margin: 32px 0;
   }
 
+  /* Något mindre bekräftelseikon på mobil */
   .confirmation-icon {
     flex-basis: 56px;
     width: 56px;
@@ -1627,6 +1630,7 @@ textarea {
     font-size: 1.625rem;
   }
 
+  /* Bekräftelseknapparna staplas på mobil */
   .confirmation-actions {
     flex-direction: column;
     gap: 16px;
@@ -1639,6 +1643,8 @@ textarea {
 }
 
 /* Anpassar den långa tillbakaknappen i steg 3 */
+
+/* Anpassar den långa tillbakaknappen så att texten ryms på desktop */
 .booking-step-three .form-actions #back-to-step-two {
   width: 304px;
   min-width: 304px;
@@ -1648,10 +1654,87 @@ textarea {
 }
 
 /* Mobilanpassning av tillbakaknappen */
+
 @media (max-width: 768px) {
+  /* Tillbakaknappen använder mobilens tillgängliga bredd */
   .booking-step-three .form-actions #back-to-step-two {
     width: 100%;
     min-width: 0;
     max-width: 640px;
+  }
+}
+
+/* ==========================================
+   Mobil: Knappar i steg 1 enligt Figma
+========================================== */
+
+@media (max-width: 768px) {
+  /* Steg 1:s knappar placeras i en kolumn enligt mobilprototypen */
+  .booking-form #step-actions {
+    display: grid;
+    grid-template-columns: minmax(0, min(304px, 100%));
+    grid-auto-flow: row;
+    justify-content: start;
+    justify-items: start;
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 16px;
+  }
+
+  /* Knappar och avbryt-länk får samma bredd och höjd */
+  .booking-form #step-actions > .button,
+  .booking-form #step-actions > .cancel-link {
+    grid-column: 1;
+    width: 100%;
+    max-width: 304px;
+    min-width: 0;
+    height: 56px;
+    min-height: 56px;
+    margin: 0;
+    padding: 6px 24px;
+    box-sizing: border-box;
+    justify-self: start;
+  }
+
+  .booking-form #step-actions > .cancel-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-secondary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    text-decoration: none;
+    flex: initial;
+    flex-basis: auto;
+    align-self: auto;
+  }
+}
+
+/* Knappar i bokningsformuläret - desktop */
+@media (min-width: 769px) {
+  .booking-form .form-actions {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 32px;
+    width: 640px;
+    max-width: 100%;
+  }
+
+  /* Knappar och avbryt-länk får fasta mått på desktop */
+  .booking-form .form-actions > button,
+  .booking-form .form-actions > .cancel-link {
+    width: 304px;
+    min-width: 304px;
+    max-width: 304px;
+    height: 56px;
+    flex: 0 0 304px;
+    box-sizing: border-box;
   }
 }
