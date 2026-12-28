@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Återkommande resor | Min färdtjänst</title>
+    <meta name="description" content="Boka återkommande färdtjänstresor i Vaggeryds kommun.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidhuvud -->
+    <header class="site-header">
+        <div class="container">
+
+            <div class="header-top">
+
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Min färdtjänst – Vaggeryds kommun" width="272" height="72">
+                </a>
+
+                <a href="index.html" class="button button-burgundy desktop-login">
+                    Logga ut
+                </a>
+
+                <!-- Mobilmeny -->
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+
+                    <span class="menu-toggle-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span class="menu-toggle-label">Meny</span>
+
+                </button>
+
+            </div>
+
+            <!-- Huvudnavigation -->
+            <nav class="main-nav" id="main-navigation" aria-label="Huvudnavigation">
+
+                <ul>
+                    <li><a href="index.html">Start</a></li>
+                    <li><a href="booking.html">Boka resa</a></li>
+                    <li><a href="my-trips.html">Mina resor</a></li>
+                    <li><a href="about.html">Om färdtjänst</a></li>
+                    <li><a href="contact.html">Hjälp och kontakt</a></li>
+
+                    <li class="mobile-login">
+                        <a href="index.html">Logga ut</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Huvudinnehåll -->
+    <main id="main-content" class="container recurring-page">
+
+        <!-- Brödsmulor -->
+        <nav class="breadcrumbs" aria-label="Brödsmulor">
+
+            <ol>
+                <li><a href="index.html">Start</a></li>
+                <li aria-current="page">Återkommande resor</li>
+            </ol>
+
+        </nav>
+
+
+        <!-- Sidintroduktion -->
+        <section class="recurring-intro">
+
+            <h1>Återkommande resor</h1>
+
+            <p>
+                Här kan du boka resor som återkommer regelbundet.
+            </p>
+
+        </section>
+
+
+        <!-- Bokningsformulär för återkommande resor -->
+        <form class="booking-form recurring-form" id="recurring-form">
+
+            <!-- Från adress -->
+            <div class="form-group">
+
+                <label for="recurring-from-address" class="label-with-icon">
+                    <img src="images/icon-from-address.svg" alt="" width="24" height="24">
+                    <span>Från adress</span>
+                </label>
+
+                <input type="text" id="recurring-from-address" name="fromAddress" autocomplete="street-address"
+                    required>
+
+            </div>
+
+
+            <!-- Till adress -->
+            <div class="form-group">
+
+                <label for="recurring-to-address" class="label-with-icon">
+                    <img src="images/icon-to-address.svg" alt="" width="24" height="24">
+                    <span>Till adress</span>
+                </label>
+
+                <input type="text" id="recurring-to-address" name="toAddress" required>
+
+            </div>
+
+
+            <!-- Startdatum -->
+            <div class="form-group">
+
+                <label for="recurring-date">Startdatum</label>
+
+                <input type="date" id="recurring-date" name="travelDate" required>
+
+            </div>
+
+
+            <!-- Upphämtningstid -->
+            <div class="form-group">
+
+                <label for="recurring-time">Upphämtningstid</label>
+
+                <input type="time" id="recurring-time" name="travelTime" required>
+
+            </div>
+
+
+            <!-- Val av veckodagar -->
+            <fieldset class="recurring-weekdays">
+
+                <legend>Vilka dagar ska resan återkomma?</legend>
+
+                <div class="weekday-options">
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="monday">
+                        <span>Måndag</span>
+                    </label>
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="tuesday">
+                        <span>Tisdag</span>
+                    </label>
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="wednesday">
+                        <span>Onsdag</span>
+                    </label>
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="thursday">
+                        <span>Torsdag</span>
+                    </label>
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="friday">
+                        <span>Fredag</span>
+                    </label>
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="saturday">
+                        <span>Lördag</span>
+                    </label>
+
+                    <label class="weekday-option">
+                        <input type="checkbox" name="weekdays" value="sunday">
+                        <span>Söndag</span>
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- Knappar för att avbryta eller boka resan -->
+            <div class="form-actions">
+
+                <a href="my-trips.html" class="button button-cancel">
+                    Avbryt bokning
+                </a>
+
+                <button type="submit" class="button button-primary">
+                    Boka återkommande resa
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- Sidfot -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+
+                <p class="footer-title">Min färdtjänst</p>
+
+                <a href="contact.html">Hjälp och kontakt</a>
+
+                <a href="accessibility.html">
+                    Tillgänglighetsredogörelse
+                </a>
+
+            </div>
+
+            <p class="footer-disclaimer">
+                Detta är ett utbildningsprojekt vid Mittuniversitetet
+                och inte en verklig bokningstjänst.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
