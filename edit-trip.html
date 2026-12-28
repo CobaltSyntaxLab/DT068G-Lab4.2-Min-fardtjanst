@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ändra resa | Min färdtjänst</title>
+    <meta name="description" content="Ändra uppgifterna för din bokade färdtjänstresa.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/my-trips.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidhuvud -->
+    <header class="site-header">
+        <div class="container">
+
+            <div class="header-top">
+
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Min färdtjänst – Vaggeryds kommun" width="272" height="72">
+                </a>
+
+                <a href="index.html" class="button button-burgundy desktop-login">
+                    Logga ut
+                </a>
+
+                <!-- Mobilmeny -->
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+
+                    <span class="menu-toggle-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span class="menu-toggle-label">Meny</span>
+
+                </button>
+
+            </div>
+
+            <!-- Huvudnavigation -->
+            <nav class="main-nav" id="main-navigation" aria-label="Huvudnavigation">
+
+                <ul>
+                    <li><a href="index.html">Start</a></li>
+                    <li><a href="booking.html">Boka resa</a></li>
+                    <li><a href="my-trips.html" aria-current="page">Mina resor</a></li>
+                    <li><a href="about.html">Om färdtjänst</a></li>
+                    <li><a href="contact.html">Hjälp och kontakt</a></li>
+
+                    <li class="mobile-login">
+                        <a href="index.html">Logga ut</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Huvudinnehåll -->
+    <main id="main-content" class="container edit-trip-page">
+
+        <!-- Brödsmulor -->
+        <nav class="breadcrumbs" aria-label="Brödsmulor">
+            <ol>
+
+                <li><a href="index.html">Start</a></li>
+
+                <li><a href="my-trips.html">Mina resor</a></li>
+
+                <li aria-current="page">Ändra resa</li>
+
+            </ol>
+        </nav>
+
+
+        <!-- Sidintroduktion -->
+        <section class="edit-trip-intro">
+
+            <h1>Ändra resa</h1>
+
+            <p>Här kan du ändra uppgifterna för din bokade resa.</p>
+
+        </section>
+
+
+        <!-- Formulär för att ändra en bokad resa -->
+        <form class="booking-form edit-trip-form" id="edit-trip-form">
+
+
+            <!-- Från adress -->
+            <div class="form-group">
+
+                <label for="edit-from-address">Från adress</label>
+
+                <input type="text" id="edit-from-address" name="fromAddress" autocomplete="street-address" required>
+
+            </div>
+
+
+            <!-- Till adress -->
+            <div class="form-group">
+
+                <label for="edit-to-address">Till adress</label>
+
+                <input type="text" id="edit-to-address" name="toAddress" required>
+
+            </div>
+
+
+            <!-- Datum -->
+            <div class="form-group">
+
+                <label for="edit-travel-date">Datum</label>
+
+                <input type="date" id="edit-travel-date" name="travelDate" required>
+
+            </div>
+
+
+            <!-- Tid -->
+            <div class="form-group">
+
+                <label for="edit-travel-time">Tid</label>
+
+                <input type="time" id="edit-travel-time" name="travelTime" required>
+
+            </div>
+
+
+            <!-- Typ av resa -->
+            <fieldset class="trip-type">
+
+                <legend>Typ av resa</legend>
+
+                <label class="radio-option">
+
+                    <input type="radio" name="tripType" value="one-way" required>
+
+                    <span>Enkelresa</span>
+
+                </label>
+
+                <label class="radio-option">
+
+                    <input type="radio" name="tripType" value="round-trip">
+
+                    <span>Tur och retur</span>
+
+                </label>
+
+            </fieldset>
+
+
+            <!-- Knappar för att spara eller avbryta ändringen -->
+            <div class="form-actions">
+
+                <a href="my-trips.html" class="button button-cancel">
+                    Avbryt ändring
+                </a>
+
+                <button type="submit" class="button button-primary">
+                    Spara ändringar
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- Sidfot -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+
+                <p class="footer-title">Min färdtjänst</p>
+
+                <a href="contact.html">Hjälp och kontakt</a>
+
+                <a href="accessibility.html">Tillgänglighetsredogörelse</a>
+
+            </div>
+
+            <p class="footer-disclaimer">
+                Detta är ett utbildningsprojekt vid Mittuniversitetet
+                och inte en verklig bokningstjänst.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

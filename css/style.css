@@ -337,15 +337,14 @@ textarea {
   color: var(--color-white);
 }
 
-/* Avbryt bokning visas som en textlänk */
-
+/* Avbrytande åtgärder visas som vinröda textlänkar */
 .cancel-link {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   min-height: 48px;
   padding: 8px 0;
-  color: var(--color-secondary);
+  color: var(--color-burgundy);
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.6;
@@ -354,6 +353,7 @@ textarea {
 }
 
 .cancel-link:hover {
+  color: var(--color-burgundy);
   text-decoration-thickness: 2px;
 }
 
@@ -723,9 +723,15 @@ textarea {
   padding: 0;
 }
 
+/* Brödsmulornas innehåll placeras på en horisontell rad */
 .breadcrumbs li {
   display: flex;
   align-items: center;
+}
+
+/* Döljer brödsmulor som inte ska visas i det aktuella läget */
+.breadcrumbs li[hidden] {
+  display: none;
 }
 
 /* Avskiljare mellan länkarna i brödsmulorna */
@@ -1123,12 +1129,17 @@ textarea {
     max-width: none;
   }
 
-  .booking-form .form-actions .button-primary {
+  /* Tillbaka visas före den primära åtgärden */
+  .booking-form .form-actions .button-secondary {
     order: 1;
   }
 
-  .booking-form .form-actions .button-secondary {
+  .booking-form .form-actions .button-primary {
     order: 2;
+  }
+
+  .booking-form .form-actions .cancel-link {
+    order: 3;
   }
 
   /* Visar mobilens rubrik och förloppslinje */
@@ -1668,15 +1679,16 @@ textarea {
    Mobil: Knappar i steg 1 enligt Figma
 ========================================== */
 
+/* ==========================================
+   Mobil: Knappar i bokningsflödet
+========================================== */
+
 @media (max-width: 768px) {
-  /* Steg 1:s knappar placeras i en kolumn enligt mobilprototypen */
+  /* Knapparna staplas vertikalt */
   .booking-form #step-actions {
-    display: grid;
-    grid-template-columns: minmax(0, min(304px, 100%));
-    grid-auto-flow: row;
-    justify-content: start;
-    justify-items: start;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 16px;
     width: 100%;
     min-width: 0;
@@ -1684,57 +1696,500 @@ textarea {
     margin-top: 16px;
   }
 
-  /* Knappar och avbryt-länk får samma bredd och höjd */
-  .booking-form #step-actions > .button,
-  .booking-form #step-actions > .cancel-link {
-    grid-column: 1;
-    width: 100%;
-    max-width: 304px;
+  /* Vanliga knappar får samma maximala bredd */
+  .booking-form #step-actions > .button {
+    width: min(100%, 304px);
     min-width: 0;
-    height: 56px;
     min-height: 56px;
-    margin: 0;
-    padding: 6px 24px;
     box-sizing: border-box;
-    justify-self: start;
   }
 
+  /* Avbryt bokning är en vinröd textlänk */
   .booking-form #step-actions > .cancel-link {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-secondary);
-    font-size: 1.5rem;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 48px;
+    height: auto;
+    margin: 0;
+    padding: 8px 0;
+    color: var(--color-burgundy);
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.6;
-    text-align: center;
-    text-decoration: none;
-    flex: initial;
-    flex-basis: auto;
-    align-self: auto;
+    text-align: left;
+    text-decoration: underline;
   }
 }
 
-/* Knappar i bokningsformuläret - desktop */
+/* ==========================================
+   Bokningsknappar - Desktop
+========================================== */
+
 @media (min-width: 769px) {
   .booking-form .form-actions {
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: flex-start;
     align-items: flex-start;
-    gap: 32px;
+    gap: 16px 32px;
     width: 640px;
     max-width: 100%;
   }
 
-  /* Knappar och avbryt-länk får fasta mått på desktop */
-  .booking-form .form-actions > button,
-  .booking-form .form-actions > .cancel-link {
+  /* Tillbaka och Fortsätt/Bekräfta får samma knappmått */
+  .booking-form .form-actions > button {
     width: 304px;
     min-width: 304px;
     max-width: 304px;
-    height: 56px;
+    min-height: 56px;
     flex: 0 0 304px;
     box-sizing: border-box;
+  }
+
+  /* Avbryt bokning placeras på en egen rad */
+  .booking-form .form-actions > .cancel-link {
+    order: 3;
+    flex: 0 0 100%;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    height: auto;
+  }
+}
+
+/* ==========================================
+   Mina resor - Desktop
+========================================== */
+
+/* Huvudinnehållet på sidan Mina resor */
+.my-trips-page {
+  min-height: calc(100vh - 288px);
+  padding-bottom: 40px;
+}
+
+/* Sidrubrik */
+.my-trips-intro h1 {
+  margin: 0;
+  font-size: 2.5rem; /* 40 px */
+  line-height: 1.6;
+}
+
+/* Introduktionstext */
+.my-trips-intro p {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.25rem; /* 20 px */
+  line-height: 1.6;
+}
+
+/* Avstånd till kommande resor */
+.upcoming-trips {
+  margin-top: 48px;
+}
+
+/* Rubrik ovanför resekortet */
+.upcoming-trips > h2 {
+  margin: 0 0 12px;
+  font-size: 2rem; /* 32 px */
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Kortet med den bokade resans uppgifter */
+.trip-details-card {
+  width: 640px;
+  max-width: 100%;
+  min-height: 496px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-white);
+}
+
+/* Uppgifterna visas i fem rader */
+.trip-details-list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+}
+
+/* Etikett och värde placeras i två kolumner */
+.trip-details-row {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  font-size: 1.25rem; /* 20 px */
+  line-height: 1.6;
+}
+
+/* Etiketterna får en tydligare vikt */
+.trip-details-row dt {
+  font-weight: 600;
+}
+
+/* Värdena */
+.trip-details-row dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   Upprepa resan varje vecka
+========================================== */
+
+/* Placering av kryssruta och tillhörande text */
+.recurring-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  min-height: 24px;
+  margin-top: 72px;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+/* Egen kryssruta */
+.recurring-toggle input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  cursor: pointer;
+}
+
+/* Färg när kryssrutan är markerad */
+.recurring-toggle input[type="checkbox"]:checked {
+  border-color: var(--color-burgundy);
+  background-color: var(--color-burgundy);
+}
+
+/* Bocken i kryssrutan */
+.recurring-toggle input[type="checkbox"]::after {
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid var(--color-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+}
+
+/* Visar bocken när alternativet är markerat */
+.recurring-toggle input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* ==========================================
+   Knappar på Mina resor
+========================================== */
+
+/* Knapparna placeras bredvid varandra */
+.trip-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 288px));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Gemensamma mått för knapparna */
+.trip-actions .button {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  font-size: 1.5rem; /* 24 px */
+  line-height: 1.6;
+}
+
+/* Avbokningsknappen */
+.button-cancel {
+  border: 2px solid var(--color-burgundy);
+  background-color: var(--color-white);
+  color: var(--color-burgundy);
+}
+
+.button-cancel:hover {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+/* ==========================================
+   Återkommande resa - länk
+========================================== */
+
+/* Placering under resekortet */
+.recurring-booking-link-wrap {
+  margin-top: 32px;
+}
+
+/* Länken till en ny återkommande resa */
+.recurring-booking-link {
+  display: inline-flex;
+  align-items: center;
+  width: 320px;
+  min-height: 48px;
+  padding: 8px 16px;
+  background-color: var(--color-white);
+  color: var(--color-secondary);
+  font-size: 1.25rem; /* 20 px */
+  line-height: 1.6;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   Avbokad resa
+========================================== */
+
+/* Meddelandet som visas när resan har avbokats */
+.empty-trips {
+  margin-top: 0;
+  color: var(--color-text);
+}
+
+.empty-trips p {
+  margin: 0;
+  font-size: 1.25rem; /* 20 px */
+  line-height: 1.6;
+}
+
+/* Grönt meddelande om att resan är avbokad */
+.empty-trips .cancelled-message {
+  margin-bottom: 24px;
+  color: #237a45;
+  font-size: 1.5rem; /* 24 px */
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   Dialogruta - Avboka resa
+========================================== */
+
+/* Dialogrutan centreras över sidan */
+.cancel-dialog {
+  width: 600px;
+  max-width: calc(100vw - 32px);
+  min-height: 320px;
+  margin: auto;
+  padding: 32px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 20%);
+}
+
+/* Mörkar sidan bakom dialogrutan */
+.cancel-dialog::backdrop {
+  background-color: rgb(0 0 0 / 45%);
+}
+
+/* Rubriken i dialogrutan */
+.cancel-dialog h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 2rem; /* 32 px */
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Texten som frågar om användaren vill avboka */
+.cancel-dialog p {
+  margin: 12px 0 0;
+  font-size: 1.25rem; /* 20 px */
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Dialogens två knappar */
+.cancel-dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 72px;
+}
+
+/* Gemensamma mått för dialogknapparna */
+.cancel-dialog-actions .button {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  font-size: 1.5rem; /* 24 px */
+  line-height: 1.6;
+}
+
+/* ==========================================
+   Ändra resa - Desktop
+========================================== */
+
+/* Huvudinnehållet på sidan Ändra resa */
+.edit-trip-page {
+  min-height: calc(100vh - 288px);
+  padding-bottom: 48px;
+}
+
+/* Rubrik på sidan Ändra resa */
+.edit-trip-intro h1 {
+  margin: 0;
+  font-size: 2.5rem; /* 40 px */
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Introduktionstext */
+.edit-trip-intro p {
+  margin: 0;
+  font-size: 1.25rem; /* 20 px */
+  line-height: 1.6;
+}
+
+/* Avstånd mellan introduktionen och formuläret */
+.edit-trip-form {
+  margin-top: 40px;
+}
+
+/* Avbryt ändring placeras till vänster */
+.edit-trip-form .form-actions .button-cancel {
+  order: 1;
+}
+
+/* Spara ändringar placeras till höger */
+.edit-trip-form .form-actions .button-primary {
+  order: 2;
+}
+
+/* ==========================================
+   Mobilanpassning - Mina resor och Ändra resa
+========================================== */
+
+@media (max-width: 768px) {
+  /* Sidornas innehåll får anpassad höjd */
+  .my-trips-page,
+  .edit-trip-page {
+    min-height: 0;
+    padding-bottom: 32px;
+  }
+
+  /* Sidrubriker på mobil */
+  .my-trips-intro h1,
+  .edit-trip-intro h1 {
+    font-size: 2rem; /* 32 px */
+    line-height: 1.3;
+  }
+
+  /* Introduktionstexter */
+  .my-trips-intro p,
+  .edit-trip-intro p {
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  /* Avstånd till kommande resor */
+  .upcoming-trips {
+    margin-top: 32px;
+  }
+
+  .upcoming-trips > h2 {
+    margin-bottom: 16px;
+    font-size: 1.625rem; /* 26 px */
+    line-height: 1.4;
+  }
+
+  /* Kortet fyller mobilens innehållsbredd */
+  .trip-details-card {
+    width: 100%;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .trip-details-list {
+    gap: 16px;
+  }
+
+  /* Anpassar kolumnerna för smalare skärmar */
+  .trip-details-row {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 12px;
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  /* Kryssrutan får mindre avstånd på mobil */
+  .recurring-toggle {
+    margin-top: 32px;
+    font-size: 1.125rem;
+  }
+
+  /* Knapparna staplas på mobil */
+  .trip-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .trip-actions .button {
+    font-size: 1.25rem; /* 20 px */
+  }
+
+  /* Länken får hela mobilens tillgängliga bredd */
+  .recurring-booking-link-wrap {
+    margin-top: 24px;
+  }
+
+  .recurring-booking-link {
+    display: flex;
+    width: 100%;
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  /* Dialogrutan anpassas till mobilens bredd */
+  .cancel-dialog {
+    width: calc(100vw - 32px);
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .cancel-dialog h2 {
+    font-size: 1.5rem; /* 24 px */
+  }
+
+  .cancel-dialog p {
+    font-size: 1.125rem; /* 18 px */
+  }
+
+  /* Dialogens knappar staplas vertikalt */
+  .cancel-dialog-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .cancel-dialog-actions .button {
+    font-size: 1.25rem; /* 20 px */
+  }
+
+  /* Avbokningsknappen visas sist i mobilens dialogruta */
+  .cancel-dialog-actions .button-burgundy {
+    order: 2;
+  }
+
+  .cancel-dialog-actions .button-secondary {
+    order: 1;
+  }
+
+  /* Formulärknapparna på sidan Ändra resa */
+  .edit-trip-form .form-actions .button {
+    width: min(100%, 304px);
+    min-width: 0;
   }
 }

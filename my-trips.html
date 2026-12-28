@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mina resor | Min färdtjänst</title>
+    <meta name="description" content="Se, ändra och avboka dina bokade färdtjänstresor i Vaggeryds kommun.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/my-trips.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidhuvud -->
+    <header class="site-header">
+        <div class="container">
+
+            <div class="header-top">
+
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="Min färdtjänst – Vaggeryds kommun" width="272" height="72">
+                </a>
+
+                <a href="index.html" class="button button-burgundy desktop-login">
+                    Logga ut
+                </a>
+
+                <!-- Mobilmeny -->
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+
+                    <span class="menu-toggle-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                    <span class="menu-toggle-label">Meny</span>
+
+                </button>
+
+            </div>
+
+            <!-- Huvudnavigation -->
+            <nav class="main-nav" id="main-navigation" aria-label="Huvudnavigation">
+
+                <ul>
+                    <li><a href="index.html">Start</a></li>
+                    <li><a href="booking.html">Boka resa</a></li>
+                    <li><a href="my-trips.html" aria-current="page">Mina resor</a></li>
+                    <li><a href="about.html">Om färdtjänst</a></li>
+                    <li><a href="contact.html">Hjälp och kontakt</a></li>
+
+                    <li class="mobile-login">
+                        <a href="index.html">Logga ut</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Huvudinnehåll -->
+    <main id="main-content" class="container my-trips-page">
+
+        <!-- Brödsmulor -->
+        <nav class="breadcrumbs" aria-label="Brödsmulor">
+            <ol>
+                <li><a href="index.html">Start</a></li>
+
+                <li id="current-breadcrumb" aria-current="page">
+                    <a href="my-trips.html">Mina resor</a>
+                </li>
+
+                <li id="cancelled-breadcrumb" hidden aria-current="page">
+                    Avbokad
+                </li>
+            </ol>
+        </nav>
+
+
+        <!-- Sidintroduktion -->
+        <section class="my-trips-intro">
+
+            <h1>Mina resor</h1>
+
+            <p>
+                Här kan du se, ändra och avboka dina bokade färdtjänstresor.
+            </p>
+
+        </section>
+
+
+        <!-- Kommande resor -->
+        <section class="upcoming-trips" aria-labelledby="upcoming-trips-heading">
+
+            <h2 id="upcoming-trips-heading">Kommande resor</h2>
+
+
+            <!-- Kort med uppgifter om den bokade resan -->
+            <article class="trip-details-card" id="trip-card">
+
+                <dl class="trip-details-list">
+
+                    <div class="trip-details-row">
+                        <dt>Från adress</dt>
+                        <dd id="trip-from-address">Storgatan 10, Skillingaryd</dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Till adress</dt>
+                        <dd id="trip-to-address">Biblioteket, Vaggeryd</dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Datum</dt>
+                        <dd id="trip-date">10 december 2026</dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Tid</dt>
+                        <dd id="trip-time">10:00</dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Typ av resa</dt>
+                        <dd id="trip-type">Enkelresa</dd>
+                    </div>
+
+                </dl>
+
+
+                <!-- Val för att upprepa resan varje vecka -->
+                <label class="recurring-toggle" for="recurring-trip">
+
+                    <input type="checkbox" id="recurring-trip" name="recurringTrip">
+
+                    <span>Upprepa resan varje vecka</span>
+
+                </label>
+
+
+                <!-- Åtgärder för den bokade resan -->
+                <div class="trip-actions">
+
+                    <button type="button" class="button button-cancel" id="cancel-trip">
+                        Avboka resa
+                    </button>
+
+                    <a href="edit-trip.html" class="button button-primary">
+                        Ändra resa
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Länk till en ny återkommande resa -->
+            <div class="recurring-booking-link-wrap" id="recurring-link-wrap">
+
+                <a href="recurring.html" class="recurring-booking-link">
+                    Boka ny återkommande resa
+                </a>
+
+            </div>
+
+
+            <!-- Visas efter att en resa har avbokats -->
+            <div class="empty-trips" id="empty-trips" role="status" aria-live="polite" tabindex="-1" hidden>
+
+                <p class="cancelled-message">
+                    Din resa har avbokats.
+                </p>
+
+                <p>
+                    Du har inga bokade resor.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Sidfot -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+
+                <p class="footer-title">Min färdtjänst</p>
+
+                <a href="contact.html">Hjälp och kontakt</a>
+
+                <a href="accessibility.html">Tillgänglighetsredogörelse</a>
+
+            </div>
+
+            <p class="footer-disclaimer">
+                Detta är ett utbildningsprojekt vid Mittuniversitetet
+                och inte en verklig bokningstjänst.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- Dialogruta för att bekräfta avbokning -->
+    <dialog class="cancel-dialog" id="cancel-dialog" aria-labelledby="cancel-dialog-title"
+        aria-describedby="cancel-dialog-description">
+
+        <h2 id="cancel-dialog-title">Avboka resa</h2>
+
+        <p id="cancel-dialog-description">
+            Vill du avboka din resa den
+            <time id="cancel-trip-date" datetime="2026-12-10">10 december 2026</time>
+            kl.
+            <time id="cancel-trip-time" datetime="10:00">10:00</time>?
+        </p>
+
+        <div class="cancel-dialog-actions">
+
+            <button type="button" class="button button-secondary" id="keep-trip">
+                Behåll resan
+            </button>
+
+            <button type="button" class="button button-burgundy" id="confirm-cancel">
+                Avboka resan
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
