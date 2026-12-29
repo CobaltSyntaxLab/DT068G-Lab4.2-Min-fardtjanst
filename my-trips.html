@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script src="js/trip-storage.js" defer></script>
     <script src="js/my-trips.js" defer></script>
 </head>
 
@@ -99,67 +100,89 @@
         <!-- Kommande resor -->
         <section class="upcoming-trips" aria-labelledby="upcoming-trips-heading">
 
-            <h2 id="upcoming-trips-heading">Kommande resor</h2>
+            <h2 id="upcoming-trips-heading" tabindex="-1">Kommande resor</h2>
 
+            <!-- Bekräftar att den valda resan har avbokats -->
+            <p class="cancelled-message" id="cancelled-message" role="status" tabindex="-1" hidden></p>
 
-            <!-- Kort med uppgifter om den bokade resan -->
-            <article class="trip-details-card" id="trip-card">
+            <!-- Behållare för användarens bokade resor -->
+            <div class="trip-list" id="trip-list"></div>
 
-                <dl class="trip-details-list">
+            <!-- Mall för ett resekort som återanvänds för varje bokning -->
+            <template id="trip-card-template">
 
-                    <div class="trip-details-row">
-                        <dt>Från adress</dt>
-                        <dd id="trip-from-address">Storgatan 10, Skillingaryd</dd>
+                <article class="trip-details-card">
+
+                    <dl class="trip-details-list">
+
+                        <div class="trip-details-row">
+                            <dt>Bokningsnummer</dt>
+                            <dd data-field="booking-number"></dd>
+                        </div>
+
+                        <div class="trip-details-row">
+                            <dt>Från adress</dt>
+                            <dd data-field="from-address"></dd>
+                        </div>
+
+                        <div class="trip-details-row">
+                            <dt>Till adress</dt>
+                            <dd data-field="to-address"></dd>
+                        </div>
+
+                        <div class="trip-details-row">
+                            <dt>Datum</dt>
+                            <dd data-field="date"></dd>
+                        </div>
+
+                        <div class="trip-details-row">
+                            <dt>Tid</dt>
+                            <dd data-field="time"></dd>
+                        </div>
+
+                        <div class="trip-details-row">
+                            <dt>Typ av resa</dt>
+                            <dd data-field="trip-type"></dd>
+                        </div>
+
+                        <!-- Visas endast för återkommande resor -->
+                        <div class="trip-details-row" data-field="weekdays-row" hidden>
+                            <dt>Veckodagar</dt>
+                            <dd data-field="weekdays"></dd>
+                        </div>
+
+                    </dl>
+
+                    <!-- Val för att upprepa resan varje vecka -->
+                    <label class="recurring-toggle">
+
+                        <input type="checkbox" name="recurringTrip">
+
+                        <span>Upprepa resan varje vecka</span>
+
+                    </label>
+
+                    <!-- Åtgärder för den bokade resan -->
+                    <div class="trip-actions">
+
+                        <button type="button" class="button button-cancel">
+                            Avboka resa
+                        </button>
+
+                        <a href="edit-trip.html" class="button button-primary">
+                            Ändra resa
+                        </a>
+
                     </div>
 
-                    <div class="trip-details-row">
-                        <dt>Till adress</dt>
-                        <dd id="trip-to-address">Biblioteket, Vaggeryd</dd>
-                    </div>
+                </article>
 
-                    <div class="trip-details-row">
-                        <dt>Datum</dt>
-                        <dd id="trip-date">10 december 2026</dd>
-                    </div>
+            </template>
 
-                    <div class="trip-details-row">
-                        <dt>Tid</dt>
-                        <dd id="trip-time">10:00</dd>
-                    </div>
-
-                    <div class="trip-details-row">
-                        <dt>Typ av resa</dt>
-                        <dd id="trip-type">Enkelresa</dd>
-                    </div>
-
-                </dl>
-
-
-                <!-- Val för att upprepa resan varje vecka -->
-                <label class="recurring-toggle" for="recurring-trip">
-
-                    <input type="checkbox" id="recurring-trip" name="recurringTrip">
-
-                    <span>Upprepa resan varje vecka</span>
-
-                </label>
-
-
-                <!-- Åtgärder för den bokade resan -->
-                <div class="trip-actions">
-
-                    <button type="button" class="button button-cancel" id="cancel-trip">
-                        Avboka resa
-                    </button>
-
-                    <a href="edit-trip.html" class="button button-primary">
-                        Ändra resa
-                    </a>
-
-                </div>
-
-            </article>
-
+            <!-- Länk till det ordinarie bokningsformuläret -->
+            <p class="new-booking-link">
+                <a href="booking.html">Boka en ny resa</a>
+            </p>
 
             <!-- Länk till en ny återkommande resa -->
             <div class="recurring-booking-link-wrap" id="recurring-link-wrap">
@@ -174,9 +197,6 @@
             <!-- Visas efter att en resa har avbokats -->
             <div class="empty-trips" id="empty-trips" role="status" aria-live="polite" tabindex="-1" hidden>
 
-                <p class="cancelled-message">
-                    Din resa har avbokats.
-                </p>
 
                 <p>
                     Du har inga bokade resor.

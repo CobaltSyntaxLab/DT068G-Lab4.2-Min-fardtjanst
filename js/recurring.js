@@ -93,9 +93,16 @@
       recurring: true,
 
       cancelled: false,
-
-      bookingNumber: `${new Date().getFullYear()}-${Date.now().toString().slice(-8)}`,
     };
+
+    // Sparar resan och hämtar dess bokningsnummer
+    try {
+      const savedTrip = TripStorage.addTrip(trip);
+      trip.bookingNumber = savedTrip.bookingNumber;
+    } catch (error) {
+      console.warn("Kunde inte spara den återkommande resan.", error);
+      return;
+    }
 
     // Fyller bokningsbekräftelsen med resans uppgifter
     const confirmationDetails = {

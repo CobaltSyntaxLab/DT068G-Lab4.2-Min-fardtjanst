@@ -1932,21 +1932,19 @@ textarea {
    Återkommande resa - länk
 ========================================== */
 
-/* Placering under resekortet */
+/* Placering under länken för ny bokning */
 .recurring-booking-link-wrap {
-  margin-top: 32px;
+  margin-top: 0;
 }
 
-/* Länken till en ny återkommande resa */
+/* Länken får samma utseende som Boka en ny resa */
 .recurring-booking-link {
   display: inline-flex;
   align-items: center;
-  width: 320px;
   min-height: 48px;
-  padding: 8px 16px;
-  background-color: var(--color-white);
   color: var(--color-secondary);
-  font-size: 1.25rem; /* 20 px */
+  font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1.6;
   text-decoration: underline;
 }
@@ -1968,7 +1966,7 @@ textarea {
 }
 
 /* Grönt meddelande om att resan är avbokad */
-.empty-trips .cancelled-message {
+.my-trips-page .cancelled-message {
   margin-bottom: 24px;
   color: #237a45;
   font-size: 1.5rem; /* 24 px */
@@ -2146,7 +2144,7 @@ textarea {
 
   /* Länken får hela mobilens tillgängliga bredd */
   .recurring-booking-link-wrap {
-    margin-top: 24px;
+    margin-top: 0px;
   }
 
   .recurring-booking-link {
@@ -2517,4 +2515,32 @@ textarea {
   display: inline-flex;
   align-items: center;
   min-height: 48px; /* Ger länken en större klickyta */
+}
+
+/* ==========================================
+   Mina resor - Lista med bokade resor
+========================================== */
+
+/* Placerar bokade resor under varandra */
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Anpassar kortets höjd efter resans uppgifter */
+.trip-list .trip-details-card {
+  min-height: 0;
+}
+
+/* Döljer uppgifter som inte gäller den aktuella resan */
+.trip-list [hidden] {
+  display: none !important;
+}
+
+/* Mobilanpassning av resekorten */
+@media (max-width: 768px) {
+  .trip-list {
+    gap: 24px;
+  }
 }

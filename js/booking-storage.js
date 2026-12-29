@@ -46,9 +46,17 @@
       cancelled: false,
     };
 
-    // Sparar uppgifterna i webbläsarens localStorage
+    // Sparar bokningen och hämtar dess bokningsnummer
     try {
-      localStorage.setItem("min-fardtjanst-trip", JSON.stringify(trip));
+      const savedTrip = TripStorage.addTrip(trip);
+
+      const bookingNumberElement = document.querySelector(
+        "#confirmation-booking-number",
+      );
+
+      if (bookingNumberElement) {
+        bookingNumberElement.textContent = savedTrip.bookingNumber;
+      }
     } catch (error) {
       console.warn("Kunde inte spara bokningen.", error);
     }
