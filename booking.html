@@ -188,6 +188,71 @@
 
             </fieldset>
 
+            <!--Val för att göra resan återkommande redan vid första bokningssteget-->
+            <div class="form-group recurring-booking-option">
+
+                <label class="recurring-toggle" for="booking-recurring">
+
+                    <input type="checkbox" id="booking-recurring" name="recurringTrip" aria-controls="booking-weekdays">
+
+                    <span>Upprepa resan varje vecka</span>
+
+                </label>
+
+
+                <!-- Veckodagar visas när användaren väljer en återkommande resa -->
+                <fieldset class="recurring-weekdays" id="booking-weekdays" hidden>
+
+                    <legend>Vilka dagar ska resan återkomma?</legend>
+
+                    <div class="weekday-options">
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="monday">
+                            <span>Måndag</span>
+                        </label>
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="tuesday">
+                            <span>Tisdag</span>
+                        </label>
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="wednesday">
+                            <span>Onsdag</span>
+                        </label>
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="thursday">
+                            <span>Torsdag</span>
+                        </label>
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="friday">
+                            <span>Fredag</span>
+                        </label>
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="saturday">
+                            <span>Lördag</span>
+                        </label>
+
+                        <label class="weekday-option">
+                            <input type="checkbox" name="weekdays" value="sunday">
+                            <span>Söndag</span>
+                        </label>
+
+                    </div>
+
+                    <!-- Felmeddelande om ingen veckodag har valts -->
+                    <p class="weekday-error" id="booking-weekday-error" role="alert" hidden>
+                        Du behöver välja minst en veckodag.
+                    </p>
+
+                </fieldset>
+
+            </div>
+
 
             <!-- Steg 2: Hjälpmedel och behov -->
             <section class="booking-step-two" id="booking-step-two" hidden>
@@ -322,6 +387,17 @@
                             <dt>Typ av resa</dt>
                             <dd id="summary-trip-type">–</dd>
                         </div>
+                        <!-- Visar om resan ska upprepas varje vecka -->
+                        <div class="review-row">
+                            <dt>Återkommande resa</dt>
+                            <dd id="summary-recurring">–</dd>
+                        </div>
+
+                        <!-- Visar valda veckodagar vid återkommande resa -->
+                        <div class="review-row" id="summary-weekdays-row" hidden>
+                            <dt>Veckodagar</dt>
+                            <dd id="summary-weekdays">–</dd>
+                        </div>
                     </dl>
 
                 </div>
@@ -449,9 +525,16 @@
                     <dd id="confirmation-travel-time">–</dd>
                 </div>
 
+                <!-- Visar om den bokade resan är återkommande -->
                 <div class="review-row">
-                    <dt>Typ av resa</dt>
-                    <dd id="confirmation-trip-type">–</dd>
+                    <dt>Återkommande resa</dt>
+                    <dd id="confirmation-recurring">–</dd>
+                </div>
+
+                <!-- Visar veckodagarna för den bokade resan -->
+                <div class="review-row" id="confirmation-weekdays-row" hidden>
+                    <dt>Veckodagar</dt>
+                    <dd id="confirmation-weekdays">–</dd>
                 </div>
 
             </dl>
@@ -467,6 +550,10 @@
                 </a>
 
             </div>
+            <!-- Ger användaren möjlighet att direkt boka ytterligare en resa -->
+            <p class="new-booking-link">
+                <a href="booking.html">Boka en ny resa</a>
+            </p>
 
         </section>
 

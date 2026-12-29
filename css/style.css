@@ -1707,6 +1707,8 @@ textarea {
   /* Avbryt bokning är en vinröd textlänk */
   .booking-form #step-actions > .cancel-link {
     display: inline-flex;
+    flex-basis: auto;
+    min-width: 0;
     width: fit-content;
     max-width: 100%;
     min-height: 48px;
@@ -1865,6 +1867,7 @@ textarea {
   width: 24px;
   height: 24px;
   margin: 0;
+  padding: 0; /* Förhindrar att bocken förskjuts */
   border: 1px solid var(--color-border);
   border-radius: 4px;
   background-color: var(--color-white);
@@ -1889,7 +1892,7 @@ textarea {
 
 /* Visar bocken när alternativet är markerat */
 .recurring-toggle input[type="checkbox"]:checked::after {
-  transform: rotate(45deg) scale(1);
+  transform: translate(-1px, -2px) rotate(45deg) scale(1);
 }
 
 /* ==========================================
@@ -2373,4 +2376,145 @@ textarea {
   width: 24px;
   height: 24px;
   flex-shrink: 0; /* Förhindrar att ikonen förminskas */
+}
+
+/* ==========================================
+   Återkommande resor - Bokningsbekräftelse
+========================================== */
+
+/* Förhindrar att CSS åsidosätter attributet hidden */
+.recurring-page [hidden] {
+  display: none !important;
+}
+
+/* Felmeddelande vid val av veckodagar */
+.weekday-error {
+  color: #b42318;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+/* Informationskortet på bekräftelsesidan */
+.recurring-confirmation .trip-details-card {
+  width: 100%;
+  max-width: 640px;
+  min-height: 0; /* Anpassar kortets höjd efter innehållet */
+}
+
+/* Avstånd mellan informationskortet och knapparna */
+.recurring-confirmation .confirmation-actions {
+  margin-top: 48px;
+}
+
+/* Tillåter att längre uppgifter radbryts */
+.recurring-confirmation .trip-details-row dd {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   Återkommande resor - Bekräftelse på mobil
+========================================== */
+
+@media (max-width: 768px) {
+  .recurring-confirmation .confirmation-actions {
+    margin-top: 32px;
+  }
+}
+
+/* ==========================================
+   Bokningsformulär - Återkommande resa
+========================================== */
+
+/* Placerar kryssrutan närmare alternativen för restyp */
+.booking-form .form-group.recurring-booking-option {
+  grid-column: 1 / -1;
+  margin-top: -24px;
+  margin-left: -1px; /* Linjerar kryssrutan med radioknapparna */
+}
+
+/* Återanvänder kryssrutans utseende från Mina resor */
+.booking-form .recurring-booking-option .recurring-toggle {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  color: #29252c;
+  margin-top: 0; /* Tar bort den ärvda övre marginalen */
+}
+
+/* ==========================================
+   Bokningsformulär - Val av veckodagar
+========================================== */
+
+/* Avstånd mellan kryssrutan och veckodagsväljaren */
+.recurring-booking-option .recurring-weekdays {
+  margin-top: 24px;
+}
+
+/* Återanvänder veckodagsväljaren från Återkommande resor */
+.booking-form .recurring-booking-option .weekday-option {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+/* Förhindrar att kryssrutorna får textfältens utseende */
+.booking-form .recurring-booking-option input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Anpassar veckodagsväljaren till mobilens skärmbredd */
+@media (max-width: 768px) {
+  .booking-form .form-group.recurring-booking-option {
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  .recurring-booking-option .recurring-weekdays {
+    margin-top: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Tillåter att rubriken radbryts på mindre skärmar */
+  .recurring-booking-option .recurring-weekdays legend {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* Fördelar veckodagarna över två flexibla kolumner */
+  .recurring-booking-option .weekday-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+
+  .recurring-booking-option .weekday-option {
+    min-width: 0;
+    font-size: 1.125rem;
+    gap: 8px;
+  }
+}
+
+/* ==========================================
+   Bokningsbekräftelse - Boka en ny resa
+========================================== */
+
+/* Länk för att påbörja ytterligare en bokning */
+.new-booking-link {
+  margin: 24px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.new-booking-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px; /* Ger länken en större klickyta */
 }

@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script src="js/recurring.js" defer></script>
 </head>
 
 <body>
@@ -68,7 +69,7 @@
     <main id="main-content" class="container recurring-page">
 
         <!-- Brödsmulor -->
-        <nav class="breadcrumbs" aria-label="Brödsmulor">
+        <nav class="breadcrumbs" id="recurring-breadcrumbs" aria-label="Brödsmulor">
 
             <ol>
                 <li><a href="index.html">Start</a></li>
@@ -79,7 +80,8 @@
 
 
         <!-- Sidintroduktion -->
-        <section class="recurring-intro">
+        <section class="recurring-intro" id="recurring-intro">
+            <section class="recurring-intro" id="recurring-intro"></section>
 
             <h1>Återkommande resor</h1>
 
@@ -184,6 +186,11 @@
 
                 </div>
 
+                <!-- Felmeddelande om ingen veckodag har valts -->
+                <p class="weekday-error" id="weekday-error" role="alert" hidden>
+                    Du behöver välja minst en veckodag.
+                </p>
+
             </fieldset>
 
 
@@ -201,7 +208,103 @@
             </div>
 
         </form>
+        <!-- Bokningsbekräftelse för återkommande resa -->
+        <section class="booking-confirmation recurring-confirmation" id="recurring-confirmation" hidden>
 
+            <!-- Brödsmulor -->
+            <nav class="breadcrumbs" aria-label="Brödsmulor">
+
+                <ol>
+                    <li><a href="index.html">Start</a></li>
+
+                    <li><a href="recurring.html">Återkommande resor</a></li>
+
+                    <li aria-current="page">Bokningsbekräftelse</li>
+                </ol>
+
+            </nav>
+
+
+            <!-- Bekräftelse på genomförd bokning -->
+            <h1 id="recurring-confirmation-title" tabindex="-1">
+                Din återkommande resa är bokad!
+            </h1>
+
+            <p>
+                Din bokning är bekräftad och resan återkommer på de veckodagar du valt!
+            </p>
+
+
+            <!-- Bekräftelseikon och bokningsnummer -->
+            <div class="confirmation-status">
+
+                <span class="confirmation-icon" aria-hidden="true">
+                    ✓
+                </span>
+
+                <p>
+                    Bokningsnummer:
+                    <span id="recurring-booking-number"></span>
+                </p>
+
+            </div>
+
+
+            <!-- Sammanställning av den återkommande resan -->
+            <h2>Din bokade återkommande resa</h2>
+
+            <div class="trip-details-card">
+
+                <dl class="trip-details-list">
+
+                    <div class="trip-details-row">
+                        <dt>Från adress</dt>
+                        <dd id="recurring-confirmation-from"></dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Till adress</dt>
+                        <dd id="recurring-confirmation-to"></dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Startdatum</dt>
+                        <dd id="recurring-confirmation-date"></dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Upphämtningstid</dt>
+                        <dd id="recurring-confirmation-time"></dd>
+                    </div>
+
+                    <div class="trip-details-row">
+                        <dt>Veckodagar</dt>
+                        <dd id="recurring-confirmation-days"></dd>
+                    </div>
+
+                </dl>
+
+            </div>
+
+
+            <!-- Navigation efter genomförd bokning -->
+            <div class="confirmation-actions">
+
+                <a href="index.html" class="button button-secondary">
+                    Till startsidan
+                </a>
+
+                <a href="my-trips.html" class="button button-primary">
+                    Visa mina resor
+                </a>
+
+            </div>
+            <!-- Ger användaren möjlighet att direkt boka ytterligare en resa -->
+            <p class="new-booking-link">
+                <a href="booking.html">Boka en ny resa</a>
+            </p>
+
+        </section>
     </main>
 
 
